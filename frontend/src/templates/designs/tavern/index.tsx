@@ -467,7 +467,7 @@ function TavernMenu({
                     <div className="tv-card__top">
                       <h3 className="tv-card__name"><Ed path={`${base}.name`} label="Product name" /></h3>
                       <span className="tv-card__price">
-                        <Ed numeric path={`${base}.price`} format={(v) => money(Number(v) || 0, currency || '$')} label="Product price" />
+                        <Ed numeric path={`${base}.price`} format={(v) => money(Number(v) || 0, currency || '£')} label="Product price" />
                       </span>
                     </div>
                     <p className="tv-card__desc"><Ed path={`${base}.description`} multiline label="Product description" /></p>
@@ -546,7 +546,7 @@ function TavernDrawer({ onClose, onCheckout, currency }: { onClose: () => void; 
               <div key={`${line.itemId}-${sig}`} className="tv-line">
                 <div className="tv-line__info">
                   <p>{line.name}</p>
-                  <span className="tv-line__meta">{money(line.price, currency || '$')} × {line.qty}</span>
+                  <span className="tv-line__meta">{money(line.price, currency || '£')} × {line.qty}</span>
                 </div>
                 <div className="tv-qty">
                   <button type="button" aria-label="Decrease" onClick={() => cart.setQty(line.itemId, sig, line.qty - 1)}>−</button>
@@ -560,7 +560,7 @@ function TavernDrawer({ onClose, onCheckout, currency }: { onClose: () => void; 
         </div>
         {cart.lines.length > 0 ? (
           <div className="tv-drawer__foot">
-            <div className="tv-total"><span>Total</span><span>{money(cart.subtotal, currency || '$')}</span></div>
+            <div className="tv-total"><span>Total</span><span>{money(cart.subtotal, currency || '£')}</span></div>
             <button type="button" className="tv-btn tv-btn--solid tv-checkout" onClick={onCheckout}>
               Checkout <Ico path={ICON.arrow} />
             </button>
@@ -605,7 +605,7 @@ export function TavernSite({
         >
           <Ico path={cart.count > 0 ? ICON.cart : ICON.arrow} />
           {cart.count > 0 ? (
-            <>Checkout <span className="tv-float__count">{cart.count}</span> {money(cart.subtotal, currency || '$')}</>
+            <>Checkout <span className="tv-float__count">{cart.count}</span> {money(cart.subtotal, currency || '£')}</>
           ) : <><Ed path="copy.tvCta" fallback="Order now" label="CTA" /></>}
         </button>
 

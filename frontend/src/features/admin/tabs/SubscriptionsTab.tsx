@@ -275,7 +275,7 @@ export default function SubscriptionsTab() {
                   <Badge tone="gold">{row.status}</Badge>
                 </div>
                 <div className="text-[12px] text-ivory/60 mb-3">
-                  {row.kind === 'paid' ? t('admin.subscriptions.paidPlan') : t('admin.subscriptions.freePlan')} · {row.plan_name || t('admin.subscriptions.planPrice')} · {row.price === null || row.price === undefined ? '—' : Number(row.price) === 0 ? t('admin.subscriptions.freePlan') : `$${Number(row.price).toFixed(2)} / mo`} · {row.user_name || row.user_email || '—'}
+                  {row.kind === 'paid' ? t('admin.subscriptions.paidPlan') : t('admin.subscriptions.freePlan')} · {row.plan_name || t('admin.subscriptions.planPrice')} · {row.price === null || row.price === undefined ? '—' : Number(row.price) === 0 ? t('admin.subscriptions.freePlan') : `£${Number(row.price).toFixed(2)} / mo`} · {row.user_name || row.user_email || '—'}
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" variant="accent" icon="check" loading={acting === row.id} onClick={() => onApprove(row)}>{t('admin.subscriptions.approve')}</Button>

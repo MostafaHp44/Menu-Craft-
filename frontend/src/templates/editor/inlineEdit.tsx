@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -244,12 +245,20 @@ export function Ed({
   const editable = Boolean(ctx?.enabled && isText)
   const css = styleToCSS(ctx?.styleOf(path))
   const isActive = Boolean(editable && ctx?.active?.path === path && ctx?.active.kind === 'text')
+  const displayStr = typeof display === 'string' ? display : ''
 
   const baseline = numeric
     ? String(stored ?? fallback)
-    : typeof display === 'string'
-      ? display
-      : ''
+    : displayStr
+
+  // Keep contentEditable DOM in sync when not actively being edited.
+  // Avoid React-controlled children inside contentEditable (React can reset typed text).
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || !editable) return
+    if (document.activeElement === el) return
+    if (el.innerText !== displayStr) el.innerText = displayStr
+  }, [displayStr, editable])
 
   const handleFocus = () => {
     ctx?.select({ path, kind: 'text', label: label ?? path })
@@ -283,6 +292,7 @@ export function Ed({
     }
 
     if (next !== baseline) ctx.commit(path, next)
+    else if (el.innerText !== displayStr) el.innerText = displayStr
   }
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
@@ -290,7 +300,7 @@ export function Ed({
       event.preventDefault()
       ref.current?.blur()
     } else if (event.key === 'Escape' && ref.current) {
-      ref.current.innerText = baseline
+      ref.current.innerText = displayStr
       ref.current.blur()
     }
   }
@@ -338,9 +348,7 @@ export function Ed({
       onFocus={handleFocus}
       onBlur={handleBlur}
       onKeyDown={handleKeyDown}
-    >
-      {display}
-    </TagOf>
+    />
   )
 }
 

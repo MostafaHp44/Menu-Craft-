@@ -87,13 +87,13 @@ const SEED_EN: HomeContent = {
   hero: {
     enabled: true,
     eyebrow: 'Your restaurant menu, live in minutes',
-    title: 'Digital Menu',
+    title: 'Turn Your Menu\nInto a Stunning\n*Digital Experience.*',
     sub: '',
-    cta: 'Explore templates',
+    cta: 'Explore Templates',
     secondaryCta: 'Explore the Editor',
     // the hero uses the live restaurant preview as its visual — no photo today
     image: '',
-    variant: 'scroll-hero',
+    variant: 'editorial',
     textColors: { eyebrow: '#0e0ad8', title: '#0e0ad8', sub: '#ffffff' },
     textSizes: { title: 100, sub: 100 },
     note: 'A real Digital Menu preview — the same renderer that powers the editor and the published site.',
@@ -193,9 +193,9 @@ const SEED_AR: HomeContent = {
   hero: {
     enabled: true,
     eyebrow: 'منيو مطعمك جاهز في دقائق',
-    title: 'Digital Menu',
+    title: 'حوّل منيو مطعمك\nإلى تجربة رقمية\n*مبهرة.*',
     sub: '',
-    cta: 'تصفّح القوالب',
+    cta: 'استكشف القوالب',
     secondaryCta: 'تصفّح المحرّر',
     image: '',
     note: 'معاينة حقيقية من Digital Menu — نفس المحرّك الذي يعمل عليه المحرّر والموقع المنشور.',
@@ -294,10 +294,10 @@ const SEED_AR: HomeContent = {
 const SEED_KU: HomeContent = {
   hero: {
     enabled: true,
-    eyebrow: 'دروستکەری لیستی دیجیتاڵی بۆ کارەکانی خواردن',
-    title: 'لیستی چایەخانەکەت.\nناونیشانەکەت. *ڕێکەکانی تۆ.*',
-    sub: 'لیستێکی دیجیتاڵی جوان دروست بکە بۆ چایەخانەکەت، قاوەخانەکەت یان نانکەکەت. دیزاینەکەت هەڵبژێر، هەموو وردەکارییەکان بگۆڕە، و لیستەکەت لەگەڵ جیهان هاوبەش بکە — بەبێ هیچ کۆدنووسینەوە.',
-    cta: 'قاڵبەکان بگەڕێ بەدوایدا',
+    eyebrow: 'مێنۆی چێشتخانەکەت بە خێرایی ئامادەیە',
+    title: 'مێنۆکەت بگۆڕە\nبۆ ئەزموونێکی دیجیتاڵی\n*سەرسوڕهێنەر.*',
+    sub: '',
+    cta: 'قوالب ببینە',
     secondaryCta: 'دەستکارکەرەکە بگەڕێ بەدوایدا',
     image: '',
     note: 'پێشبینینێکی ڕاستەقینەی Digital Menu — هەمان موتۆرەکەی دەستکارکەر و ماڵپەڕی بڵاوکراوەوە.',

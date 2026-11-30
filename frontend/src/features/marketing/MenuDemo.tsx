@@ -15,11 +15,13 @@ export default function MenuDemo() {
   const [params] = useSearchParams()
   const templateId = params.get('template')
   const active = useActiveRestaurant()
+  const draft = useStore((s) => s.draft)
   const demo = useMemo(
     () => (templateId && hasTemplate(templateId) ? buildTemplatePreviewRestaurant(templateId) : null),
     [templateId],
   )
-  const r = demo ?? active
+  // In editor/preview flow, prefer the live draft over the saved snapshot.
+  const r = demo ?? (draft && draft.id === active?.id ? draft : active)
   const dirty = useStore((s) => s.dirty)
   const publishDemo = useStore((s) => s.publishDemo)
   const sub = useSubscription(r.id)

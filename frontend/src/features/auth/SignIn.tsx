@@ -543,7 +543,7 @@ export default function SignIn() {
                         return (
                           <ChoiceCard
                             key={plan.id}
-                            label={`${plan.name} — ${plan.price === 0 ? t('flow.freeForever') : `$${plan.price}/month`}`}
+                            label={`${plan.name} — ${plan.price === 0 ? t('flow.freeForever') : `£${plan.price}/month`}`}
                             note={plan.features?.[0] ?? ''}
                             active={chosenPlanId === planId}
                             onClick={() => { setChosenPlanId(planId); void finalizeSignUp(planId, chosenMode) }}

@@ -77,6 +77,7 @@ export const en = {
     howItWorks: 'How it works',
     templates: 'Templates',
     pricing: 'Pricing',
+    plans: 'Plans',
     faq: 'FAQ',
     signIn: 'Sign in',
     signUp: 'Sign up',
@@ -309,7 +310,7 @@ export const en = {
     hidden: 'Hidden',
     emptyCategory: 'No items in this category yet',
     searchPh: 'Search the menu…',
-    priceUnit: '$',
+    priceUnit: '£',
   },
 
   payments: {
@@ -530,7 +531,7 @@ export const en = {
       sub: 'Set the price, limits and status for this plan.',
       name: 'Plan name',
       namePlaceholder: 'e.g. Professional',
-      price: 'Price (USD)',
+      price: 'Price (GBP)',
       interval: 'Billing interval',
       maxSites: 'Max sites (0 = unlimited)',
       maxItems: 'Max menu items (-1 = unlimited)',

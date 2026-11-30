@@ -144,8 +144,8 @@ export const TEMPLATES: TemplateDefinition[] = [
       category('Doughnuts — Best Deal', 'Dozen deals', [
         item('Dozen — 35% OFF', 'Twelve donuts, assorted', 299, IMG.chocolateCake, { featured: true }),
         item('Half Dozen — 25% OFF', 'Six donuts, assorted', 179, IMG.cupcakes, { popular: true }),
-        item('Better Together — 99 EGP', 'Coffee + donut', 99, IMG.icedCoffee, { featured: true }),
-        item('Better Together — 119 EGP', 'Cold drink + chocolate donut', 119, IMG.cappuccino),
+        item('Better Together — £99', 'Coffee + donut', 99, IMG.icedCoffee, { featured: true }),
+        item('Better Together — £119', 'Cold drink + chocolate donut', 119, IMG.cappuccino),
       ]),
       category('Minis', 'Boxes', [
         item('Assorted 4 Minis', '', 125, IMG.cupcakes),

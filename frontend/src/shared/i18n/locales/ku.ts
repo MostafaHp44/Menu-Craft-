@@ -74,6 +74,7 @@ export const ku: Dict = {
     howItWorks: 'چۆن کار دەکات',
     templates: 'قاڵبەکان',
     pricing: 'نرخەکان',
+    plans: 'پلانەکان',
     faq: 'پرسیارە بەردەوامەکان',
     signIn: 'چوونەژوورەوە',
     signUp: 'هەژمار دروستکردن',
@@ -306,7 +307,7 @@ export const ku: Dict = {
     hidden: 'شاراوە',
     emptyCategory: 'هێشتا هیچ دانەیەک لەم یەکەدا نییە',
     searchPh: 'گەڕان لە لیستدا…',
-    priceUnit: '$',
+    priceUnit: '£',
   },
 
   payments: {
@@ -522,7 +523,7 @@ export const ku: Dict = {
       sub: 'نرخ و سنوورەکان و دۆخی ئەم پلە دیاری بکە.',
       name: 'ناوی پلە',
       namePlaceholder: 'وەک: Professional',
-      price: 'نرخ (USD)',
+      price: 'نرخ (GBP)',
       interval: 'بازدی پارەدان',
       maxSites: 'زیاترین ماڵپەڕ (0 = بێ سنوور)',
       maxItems: 'زیاترین خواردن (-1 = بێ سنوور)',

@@ -331,7 +331,10 @@ export default function Editor() {
         {/* زرار فتح اللينك الحي — صغير وفوق زرار الألوان */}
         <button
           type="button"
-          onClick={() => window.open(`/site/${draft.slug}`, '_blank', 'noopener,noreferrer')}
+          onClick={() => {
+            const url = !isGuest && live && draft.status === 'published' ? `/site/${draft.slug}` : '/menu-demo'
+            window.open(url, '_blank', 'noopener,noreferrer')
+          }}
           className="absolute bottom-[4.75rem] start-4 z-[60] inline-flex h-10 items-center gap-2 rounded-full border border-black/10 bg-paper/95 px-3.5 text-[12px] font-semibold text-espresso shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] backdrop-blur transition hover:bg-paper lg:bottom-4"
           title={t('editor.openLive')}
           aria-label={t('editor.openLive')}

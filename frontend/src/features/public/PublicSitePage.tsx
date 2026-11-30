@@ -46,7 +46,7 @@ function getRestaurantBySlug(slug: string, restaurants: Restaurant[]): Restauran
  */
 const DEFAULT_ORDERING: PublicMenuResponse['ordering'] = {
   enabled: true,
-  currency: 'USD',
+  currency: 'GBP',
   fulfillment: { delivery: true, pickup: true },
   deliveryFee: 0,
   minOrder: 0,
@@ -58,8 +58,8 @@ const DEFAULT_ORDERING: PublicMenuResponse['ordering'] = {
 /* مساعدات                                                              */
 /* ------------------------------------------------------------------ */
 
-function fmtPrice(value: number, currency: string): string {
-  return `${value.toFixed(2)} ${currency || 'USD'}`;
+function fmtPrice(value: number): string {
+  return `£${Number(value || 0).toFixed(2)}`;
 }
 
 /** الحد الأقصى للاختيارات داخل مجموعة (الافتراضي 1) */
@@ -252,7 +252,7 @@ export default function PublicSitePage() {
     );
   }
 
-  const currency = data ? (data.ordering.currency || 'USD') : 'USD';
+  const currency = data ? (data.ordering.currency || 'GBP') : 'GBP';
 
   return (
     <div className="min-h-dvh" dir={lang === 'en' ? 'ltr' : 'rtl'}>
@@ -292,7 +292,7 @@ export default function PublicSitePage() {
           <div className="mx-auto max-w-5xl flex items-center justify-between gap-3">
             <div className="text-[13px]">
               <span className="font-semibold text-ink-ink">{t('publicUi.cartTitle')}</span>
-              <span className="ms-2 text-ink-soft">{cart.count} · {fmtPrice(cart.subtotal, currency)}</span>
+              <span className="ms-2 text-ink-soft">{cart.count} · {fmtPrice(cart.subtotal)}</span>
             </div>
             <button
               onClick={() => setOverlay('checkout')}
@@ -414,7 +414,7 @@ export default function PublicSitePage() {
 //             </span>
 //           )}
 //           {props.cartCount > 0 && (
-//             <span className="text-[12px] text-ink-soft">{fmtPrice(props.cartSubtotal, props.currency)}</span>
+//             <span className="text-[12px] text-ink-soft">{fmtPrice()}</span>
 //           )}
 //         </button>
 //       </div>
@@ -639,7 +639,7 @@ function CustomizeModal(props: {
             onClick={confirm}
             className="flex w-full items-center justify-center gap-2 rounded-full bg-primary py-3 text-[14px] font-bold text-white hover:bg-primary-dark transition active:scale-[0.99]"
           >
-            {t('publicUi.confirmAdd')} · {fmtPrice(props.item.price, props.currency)}
+            {t('publicUi.confirmAdd')} · {fmtPrice(props.item.price)}
           </button>
         </div>
       </div>
@@ -697,7 +697,7 @@ function CartDrawer(props: {
                       )}
                       {line.note ? <p className="text-[11px] text-clay">✎ {line.note}</p> : null}
                       <p className="mt-0.5 text-[12px] text-ink-soft">
-                        {fmtPrice(line.price, props.currency)} × {line.qty} = <strong className="text-ink-ink">{fmtPrice(line.qty * line.price, props.currency)}</strong>
+                        {fmtPrice(line.price)} × {line.qty} = <strong className="text-ink-ink">{fmtPrice(line.qty * line.price)}</strong>
                       </p>
                     </div>
                     <div className="flex items-center gap-1.5">
@@ -719,7 +719,7 @@ function CartDrawer(props: {
             <div className="mt-4 rounded-xl bg-offwhite/70 px-3.5 py-3 text-[13px]">
               <div className="flex justify-between">
                 <span className="text-ink-soft">{t('publicUi.subtotalLabel')}</span>
-                <span className="font-bold">{fmtPrice(cart.subtotal, props.currency)}</span>
+                <span className="font-bold">{fmtPrice(cart.subtotal)}</span>
               </div>
               {props.minOrder > 0 && cart.subtotal < props.minOrder && (
                 <p className="mt-1.5 text-[12px] text-amber-dark">
@@ -734,7 +734,7 @@ function CartDrawer(props: {
                 onClick={props.onGoCheckout}
                 className="w-full rounded-full bg-primary py-3 text-[14px] font-bold text-white transition hover:bg-primary-dark"
               >
-                {t('publicUi.checkoutBtn')} · {fmtPrice(cart.subtotal, props.currency)}
+                {t('publicUi.checkoutBtn')} · {fmtPrice(cart.subtotal)}
               </button>
             </div>
           </>
@@ -982,7 +982,7 @@ export function CheckoutOverlay(props: {
                   <div key={`${line.itemId}-${sig}`} className="flex items-center gap-2 rounded-lg border border-sand/60 bg-white/70 p-2">
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-1 text-[12.5px] font-semibold text-ink-ink">{line.name}</p>
-                      <p className="text-[11px] text-ink-soft">{fmtPrice(line.price, props.currency)}</p>
+                      <p className="text-[11px] text-ink-soft">{fmtPrice(line.price)}</p>
                     </div>
                     <div className="flex items-center gap-1">
                       <button onClick={() => cartSub.setQty(line.itemId, sig, line.qty - 1)} className="grid h-6 w-6 place-items-center rounded-full bg-sand text-[13px] font-bold text-ink-ink" aria-label="decrease">−</button>
@@ -1019,17 +1019,17 @@ export function CheckoutOverlay(props: {
           <div className="rounded-xl bg-offwhite/70 px-3.5 py-3 text-[13px]">
             <div className="flex justify-between">
               <span className="text-ink-soft">{t('publicUi.subtotalLabel')}</span>
-              <span>{fmtPrice(subtotal, props.currency)}</span>
+              <span>{fmtPrice(subtotal)}</span>
             </div>
             {fulfillment === 'delivery' && props.deliveryFee > 0 && (
               <div className="mt-1 flex justify-between text-ink-soft">
                 <span>{t('publicUi.deliveryFeeLabel')}</span>
-                <span>{fmtPrice(props.deliveryFee, props.currency)}</span>
+                <span>{fmtPrice(props.deliveryFee)}</span>
               </div>
             )}
             <div className="mt-1.5 flex justify-between border-t border-sand pt-1.5 font-bold">
               <span>{t('publicUi.totalLabel')}</span>
-              <span>{fmtPrice(total, props.currency)}</span>
+              <span>{fmtPrice(total)}</span>
             </div>
           </div>
 
@@ -1048,7 +1048,7 @@ export function CheckoutOverlay(props: {
         <div className="shrink-0 border-t border-sand bg-white px-4 pb-4 pt-2">
           <div className="mb-1.5 flex items-center justify-between px-1 text-[13px]">
             <span className="text-ink-soft">{t('publicUi.totalLabel')}</span>
-            <span className="font-bold text-ink-ink">{fmtPrice(total, props.currency)}</span>
+            <span className="font-bold text-ink-ink">{fmtPrice(total)}</span>
           </div>
           <button
             onClick={submit}
@@ -1129,7 +1129,7 @@ function OrderSuccess(props: { result: OrderResult; onClose: () => void }) {
           {t('publicUi.orderNumber', { number: props.result.number })}
         </p>
         <p className="mt-1 text-[13px] text-ink-ink font-bold">
-          {isCash ? 'Amount due at cashier' : t('publicUi.totalPaid')}: {fmtPrice(props.result.total, props.result.currency)}
+          {isCash ? 'Amount due at cashier' : t('publicUi.totalPaid')}: {fmtPrice(props.result.total)}
         </p>
         <p className="mt-2 text-[12px] text-ink-soft">
           {isCash

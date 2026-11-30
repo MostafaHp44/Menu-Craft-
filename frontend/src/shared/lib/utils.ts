@@ -55,7 +55,7 @@ export function cx(...parts: Array<string | false | null | undefined>): string {
   return parts.filter(Boolean).join(' ')
 }
 
-export function money(value: number, currency = '$'): string {
+export function money(value: number, currency = '£'): string {
   const hasCents = Math.abs(value % 1) > 0.001
   return `${currency}${value.toFixed(hasCents ? 2 : 0)}`
 }

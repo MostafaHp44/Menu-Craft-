@@ -436,7 +436,7 @@ function DessertsMenu({
                     <h3 className="dm-row__name"><Ed path={`${base}.name`} label="Product name" /></h3>
                     <p className="dm-row__desc"><Ed path={`${base}.description`} multiline label="Product description" /></p>
                     <span className="dm-row__price">
-                      <Ed numeric path={`${base}.price`} format={(v) => money(Number(v) || 0, currency || '$')} label="Product price" />
+                      <Ed numeric path={`${base}.price`} format={(v) => money(Number(v) || 0, currency || '£')} label="Product price" />
                     </span>
                     <div className="dm-row__actions">
                       <button
@@ -505,7 +505,7 @@ function DessertExtras({
               <span className="dm-extras__name"><Ed path={`${base}.name`} label="Extra name" /></span>
               <span className="dm-extras__dots" aria-hidden="true" />
               <span className="dm-extras__price">
-                <Ed numeric path={`${base}.price`} format={(v) => money(Number(v) || 0, currency || '$')} label="Extra price" />
+                <Ed numeric path={`${base}.price`} format={(v) => money(Number(v) || 0, currency || '£')} label="Extra price" />
               </span>
               <button
                 type="button" className="dm-extras__add" aria-label={`Add ${tx(item.name)}`}
@@ -573,7 +573,7 @@ function DessertsDrawer({
               <div key={`${line.itemId}-${sig}`} className="dm-line">
                 <div className="dm-line__info">
                   <p>{line.name}</p>
-                  <span className="dm-line__meta">{money(line.price, currency || '$')} × {line.qty}</span>
+                  <span className="dm-line__meta">{money(line.price, currency || '£')} × {line.qty}</span>
                 </div>
                 <div className="dm-qty">
                   <button type="button" aria-label="Decrease" onClick={() => cart.setQty(line.itemId, sig, line.qty - 1)}>−</button>
@@ -587,7 +587,7 @@ function DessertsDrawer({
         </div>
         {cart.lines.length > 0 ? (
           <div className="dm-drawer__foot">
-            <div className="dm-total"><span>Total</span><span>{money(cart.subtotal, currency || '$')}</span></div>
+            <div className="dm-total"><span>Total</span><span>{money(cart.subtotal, currency || '£')}</span></div>
             <button type="button" className="dm-cta dm-checkout" onClick={onCheckout}>
               Checkout <Ico path={ICON.arrow} />
             </button>
@@ -636,7 +636,7 @@ export function DessertsMenuSite({
         >
           <Ico path={cart.count > 0 ? ICON.cart : ICON.arrow} />
           {cart.count > 0
-            ? <>Checkout · {cart.count} · {money(cart.subtotal, currency || '$')}</>
+            ? <>Checkout · {cart.count} · {money(cart.subtotal, currency || '£')}</>
             : <>See the live menu</>}
         </button>
 

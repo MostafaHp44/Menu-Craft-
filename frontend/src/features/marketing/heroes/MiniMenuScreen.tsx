@@ -8,7 +8,7 @@ import { getTemplate } from '../../../templates/data/templates.ts'
 
 type Props = { templateId: string; className?: string }
 
-const money = (n: number) => `USD${n.toFixed(2)}`
+const money = (n: number) => `£${n.toFixed(2)}`
 
 export default function MiniMenuScreen({ templateId, className = '' }: Props) {
   const tpl = getTemplate(templateId)

@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Icon } from '../../shared/ui/icons.tsx'
 import { MarketingFooter } from '../../shared/chrome/MarketingFooter.tsx'
 import { MarketingHeader } from '../../shared/chrome/MarketingHeader.tsx'
-import { Badge, Button } from '../../shared/ui/ui.tsx'
 import { useI18n } from '../../shared/i18n'
 import { cx } from '../../shared/lib/utils.ts'
 import { billingAPI } from '../../shared/lib/api.service.ts'
+import { useMarketingMode } from './theme/marketingMode.ts'
 
 type Mode = 'live' | 'static'
 
@@ -30,10 +31,11 @@ function intervalText(t: (k: string, v?: Record<string, string | number>) => str
 
 /**
  * صفحة الباقات المخصّصة: كل الباقات الست (3 Live + 3 Static) مقسّمة حسب المنتج.
- * يقودها الزر الموجود بعد قسم أول 3 باقات في الصفحة الرئيسية.
+ * نفس هوية صفحة الهوم — الوضع البصري بيتغيّر مع Noir / Light / Neon / Cream.
  */
 export default function PlansPage() {
   const { t } = useI18n()
+  const mode = useMarketingMode((s) => s.mode)
   const [plans, setPlans] = useState<PublicPlan[]>([])
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
@@ -63,79 +65,80 @@ export default function PlansPage() {
   const live = plans.filter((p) => (p.mode || 'live') === 'live')
   const stat = plans.filter((p) => (p.mode || 'live') === 'static')
 
-  const group = (list: PublicPlan[], mode: Mode) => (
-    <div className="mt-6 grid gap-6 lg:grid-cols-3">
+  const group = (list: PublicPlan[], kind: Mode) => (
+    <div className="mt-8 grid gap-4 md:grid-cols-3 lg:gap-5">
       {list.map((plan) => {
-        const highlight = mode === 'live' && plan.name.toLowerCase() === 'professional'
+        const highlight = kind === 'live' && plan.name.toLowerCase() === 'professional'
         return (
-          <div
+          <article
             key={plan.id}
-            className={cx(
-              'flex flex-col rounded-3xl border p-7 transition duration-300',
+            className="relative flex flex-col rounded-[22px] border p-6 transition duration-300 sm:p-7"
+            style={
               highlight
-                ? 'border-charcoal bg-charcoal text-ivory shadow-[0_50px_90px_-60px_rgba(15,13,11,1)]'
-                : 'border-sand bg-paper hover:border-clay'
-            )}
+                ? {
+                    background:
+                      'radial-gradient(120% 100% at 50% 0%, var(--mk-glow), transparent 62%), var(--mk-surface)',
+                    borderColor: 'var(--mk-accent)',
+                    boxShadow: '0 30px 80px -40px var(--mk-shadow)',
+                  }
+                : { background: 'var(--mk-surface)', borderColor: 'var(--mk-border)' }
+            }
           >
+            {highlight ? (
+              <span
+                className="absolute -top-3 end-6 rounded-full px-3.5 py-1.5 text-[10px] font-extrabold uppercase tracking-[.12em]"
+                style={{ background: 'var(--mk-accent)', color: 'var(--mk-accent-text)' }}
+              >
+                {t('home.pricing.mostPopular')}
+              </span>
+            ) : null}
+
             <div className="flex items-center justify-between gap-2">
-              <h3 className="text-[15px] font-semibold uppercase tracking-[0.14em]">{plan.name}</h3>
-              <span className="flex items-center gap-1.5">
-                <span
-                  className={cx(
-                    'rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider',
-                    mode === 'static'
-                      ? 'bg-sand text-espresso'
-                      : highlight
-                        ? 'bg-ivory/15 text-ivory'
-                        : 'bg-moss/12 text-moss'
-                  )}
-                >
-                  {t(mode === 'static' ? 'home.pricing.modeStatic' : 'home.pricing.modeLive')}
-                </span>
-                {highlight ? (
-                  <span className="rounded-full bg-flame px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-                    {t('home.pricing.mostPopular')}
-                  </span>
-                ) : null}
+              <h3 className="text-[15px] font-bold tracking-[-.01em]">{plan.name}</h3>
+              <span
+                className="rounded-full px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[.1em]"
+                style={{
+                  background: 'color-mix(in srgb, var(--mk-accent) 16%, transparent)',
+                  color: 'var(--mk-accent)',
+                }}
+              >
+                {t(kind === 'static' ? 'home.pricing.modeStatic' : 'home.pricing.modeLive')}
               </span>
             </div>
 
-            <div className="mt-5 flex items-end gap-2">
-              <span className="display-serif text-[52px] leading-none">
-                {plan.price === 0 ? t('home.pricing.free') : `$${plan.price}`}
+            <div className="mt-6 flex items-end gap-1.5">
+              <span className="text-[42px] font-semibold leading-none tracking-[-.05em]">
+                {plan.price === 0 ? t('home.pricing.free') : `£${plan.price}`}
               </span>
-              <span
-                className={cx(
-                  'pb-1.5 text-[13.5px]',
-                  highlight ? 'text-ivory/55' : 'text-umber'
-                )}
-              >
+              <span className="pb-1 text-xs" style={{ color: 'var(--mk-muted)' }}>
                 {intervalText(t, plan.interval_type)}
               </span>
             </div>
 
             <ul
-              className={cx(
-                'mt-6 flex-1 space-y-3 border-t pt-6 text-[14.5px]',
-                highlight ? 'border-ivory/12' : 'border-sand'
-              )}
+              className="mt-6 flex-1 space-y-3.5 border-t pt-6"
+              style={{ borderColor: 'var(--mk-border)' }}
             >
               {plan.features.map((feature) => (
-                <li key={feature} className="flex gap-2.5">
+                <li key={feature} className="flex items-start gap-2.5 text-[13px] leading-6">
                   <span
-                    className={cx(
-                      'mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full',
-                      highlight ? 'bg-flame text-white' : 'bg-moss/12 text-moss'
-                    )}
+                    className="mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full"
+                    style={{
+                      background: 'color-mix(in srgb, var(--mk-accent) 18%, transparent)',
+                      color: 'var(--mk-accent)',
+                    }}
                   >
                     <Icon name="check" size={11} strokeWidth={3} />
                   </span>
-                  <span className={highlight ? 'text-ivory/85' : 'text-espresso'}>{feature}</span>
+                  <span style={{ color: 'var(--mk-muted)' }}>{feature}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[12.5px] text-clay">
+            <div
+              className="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t pt-4 text-[12px]"
+              style={{ borderColor: 'var(--mk-border)', color: 'var(--mk-muted-2)' }}
+            >
               <span>
                 {t('subscription.maxSites')}: {plan.max_restaurants === -1 ? '∞' : plan.max_restaurants}
               </span>
@@ -145,104 +148,156 @@ export default function PlansPage() {
             </div>
 
             <div className="mt-7">
-              <Button
-                full
-                size="lg"
-                variant={highlight ? 'accent' : 'outline'}
+              <Link
                 to={`/signin?mode=signup&plan=${encodeURIComponent(plan.id)}`}
+                className={cx(
+                  'inline-flex min-h-11 w-full items-center justify-center rounded-full px-5 text-[13px] font-semibold transition hover:-translate-y-0.5',
+                  highlight ? 'mk-cta' : 'border'
+                )}
+                style={highlight ? undefined : { borderColor: 'var(--mk-border-strong)', color: 'var(--mk-text)' }}
               >
                 {plan.price === 0
                   ? t('web.plans.startFree')
                   : t('web.plans.choose', { name: plan.name })}
-              </Button>
+              </Link>
             </div>
-          </div>
+          </article>
         )
       })}
     </div>
   )
 
   return (
-    <div className="min-h-screen bg-ivory">
-      <MarketingHeader solid themeEnabled />
+    <div className="mk mc-home min-h-screen" data-mk-theme={mode}>
+      <MarketingHeader themeEnabled />
 
-      {/* -------------------------------- head -------------------------------- */}
-      <section className="relative overflow-hidden border-b border-sand/70 pb-14 pt-[118px]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_at_top,rgba(232,87,31,0.12),transparent_65%)]"
-        />
-        <div className="page relative">
-          <div className="max-w-3xl">
-            <span className="eyebrow flex items-center gap-2">
-              <span className="h-px w-6 bg-current opacity-50" />
-              {t('web.plans.eyebrow')}
-              <span className="h-px w-6 bg-current opacity-50" />
-            </span>
-            <h1 className="display-serif mt-4 text-[clamp(34px,5vw,56px)] leading-[1.04] tracking-[-0.02em] text-charcoal">
-              {t('web.plans.title')}
-            </h1>
-            <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-umber">
-              {t('web.plans.sub')}
-            </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Badge tone="gold" icon="info">
-                {t('home.pricing.demoBadge')}
-              </Badge>
-              <Button to="/" variant="outline" size="sm" icon="arrowLeft">
-                {t('web.plans.backHome')}
-              </Button>
+      <main>
+        {/* -------------------------------- head -------------------------------- */}
+        <section className="relative overflow-hidden pb-14 pt-[124px] sm:pt-[136px]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-[520px]"
+            style={{ background: 'radial-gradient(60% 60% at 50% 0%, var(--mk-glow), transparent 70%)' }}
+          />
+          <div className="page relative mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl">
+              <span
+                className="flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[.22em]"
+                style={{ color: 'var(--mk-accent)' }}
+              >
+                <span className="h-px w-6" style={{ background: 'currentColor', opacity: 0.5 }} />
+                {t('web.plans.eyebrow')}
+              </span>
+              <h1 className="mt-5 text-[clamp(2.1rem,5vw,3.6rem)] font-semibold leading-[1.04] tracking-[-.045em]">
+                {t('web.plans.title')}
+              </h1>
+              <p
+                className="mt-4 max-w-2xl text-[15px] leading-7 sm:text-[16px]"
+                style={{ color: 'var(--mk-muted)' }}
+              >
+                {t('web.plans.sub')}
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <span
+                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11.5px] font-medium"
+                  style={{ borderColor: 'var(--mk-border)', color: 'var(--mk-muted)' }}
+                >
+                  <Icon name="info" size={13} className="shrink-0 text-[var(--mk-accent)]" />
+                  {t('home.pricing.demoBadge')}
+                </span>
+                <Link
+                  to="/"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border px-4 text-[12.5px] font-semibold transition hover:-translate-y-0.5"
+                  style={{ borderColor: 'var(--mk-border-strong)', color: 'var(--mk-text)' }}
+                >
+                  <Icon name="arrowLeft" size={13} className="rtl:rotate-180" />
+                  {t('web.plans.backHome')}
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* ------------------------------ the six plans ------------------------- */}
-      <section className="py-16 lg:py-20">
-        <div className="page">
-          {loading ? (
-            <p className="py-10 text-center text-[14px] text-umber">{t('branches.loading')}</p>
-          ) : failed || plans.length === 0 ? (
-            <p className="py-10 text-center text-[14px] text-umber">{t('common.error')}</p>
-          ) : (
-            <>
-              <div className="max-w-2xl">
-                <h2 className="text-[clamp(24px,3vw,32px)] font-semibold tracking-[-0.02em] text-charcoal">
-                  {t('web.plans.liveGroup')}
+        {/* ------------------------------ the six plans ------------------------- */}
+        <section className="pb-14 sm:pb-20">
+          <div className="page mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8">
+            {loading ? (
+              <p className="py-10 text-center text-[14px]" style={{ color: 'var(--mk-muted)' }}>
+                {t('branches.loading')}
+              </p>
+            ) : failed || plans.length === 0 ? (
+              <p className="py-10 text-center text-[14px]" style={{ color: 'var(--mk-muted)' }}>
+                {t('common.error')}
+              </p>
+            ) : (
+              <>
+                <div className="max-w-2xl">
+                  <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-.03em]">
+                    {t('web.plans.liveGroup')}
+                  </h2>
+                  <p className="mt-2 text-[14.5px] leading-7" style={{ color: 'var(--mk-muted)' }}>
+                    {t('web.plans.liveGroupSub')}
+                  </p>
+                </div>
+                {group(live, 'live')}
+
+                <div className="mt-14 max-w-2xl">
+                  <h2 className="text-[clamp(1.5rem,3vw,2rem)] font-semibold tracking-[-.03em]">
+                    {t('web.plans.staticGroup')}
+                  </h2>
+                  <p className="mt-2 text-[14.5px] leading-7" style={{ color: 'var(--mk-muted)' }}>
+                    {t('web.plans.staticGroupSub')}
+                  </p>
+                </div>
+                {group(stat, 'static')}
+              </>
+            )}
+
+            {/* -------------------------------- closing ------------------------------- */}
+            <div
+              className="relative mt-16 overflow-hidden rounded-[26px] border px-6 py-10 text-center sm:px-10"
+              style={{ background: 'var(--mk-surface)', borderColor: 'var(--mk-border)' }}
+            >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -end-16 -top-24 h-72 w-72 rounded-full blur-3xl"
+                style={{ background: 'var(--mk-glow)' }}
+              />
+              <div className="relative z-10">
+                <h2 className="text-[clamp(1.4rem,3vw,1.9rem)] font-semibold tracking-[-.03em]">
+                  {t('web.plans.createAccount')}
                 </h2>
-                <p className="mt-2 text-[15px] text-umber">{t('web.plans.liveGroupSub')}</p>
+                <p
+                  className="mx-auto mt-2 max-w-xl text-[14px] leading-7"
+                  style={{ color: 'var(--mk-muted)' }}
+                >
+                  {t('flow.planStepSub')}
+                </p>
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                  <Link
+                    to="/signin?mode=signup"
+                    className="mk-cta inline-flex min-h-11 items-center gap-2 rounded-full px-6 text-[13px] font-semibold transition hover:-translate-y-0.5"
+                  >
+                    {t('web.plans.createAccount')}
+                    <Icon name="arrowRight" size={14} className="rtl:rotate-180" />
+                  </Link>
+                  <Link
+                    to="/templates"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border px-6 text-[13px] font-semibold transition hover:-translate-y-0.5"
+                    style={{ borderColor: 'var(--mk-border-strong)', color: 'var(--mk-text)' }}
+                  >
+                    <Icon name="layers" size={14} />
+                    {t('flow.browseFirst')}
+                  </Link>
+                </div>
+                <p className="mt-5 text-[12.5px]" style={{ color: 'var(--mk-muted-2)' }}>
+                  {t('web.plans.footerNote')}
+                </p>
               </div>
-              {group(live, 'live')}
-
-              <div className="mt-16 max-w-2xl">
-                <h2 className="text-[clamp(24px,3vw,32px)] font-semibold tracking-[-0.02em] text-charcoal">
-                  {t('web.plans.staticGroup')}
-                </h2>
-                <p className="mt-2 text-[15px] text-umber">{t('web.plans.staticGroupSub')}</p>
-              </div>
-              {group(stat, 'static')}
-            </>
-          )}
-
-          <div className="mt-16 rounded-3xl border border-sand bg-paper p-8 text-center">
-            <h2 className="text-[22px] font-semibold tracking-[-0.01em] text-charcoal">
-              {t('web.plans.createAccount')}
-            </h2>
-            <p className="mx-auto mt-2 max-w-xl text-[14.5px] leading-relaxed text-umber">
-              {t('flow.planStepSub')}
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-              <Button to="/signin?mode=signup" size="lg" variant="accent" iconRight="arrowRight">
-                {t('web.plans.createAccount')}
-              </Button>
-              <Button to="/templates" size="lg" variant="outline" icon="layers">
-                {t('flow.browseFirst')}
-              </Button>
             </div>
-            <p className="mt-5 text-[13px] text-clay">{t('web.plans.footerNote')}</p>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <MarketingFooter />
     </div>

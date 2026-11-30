@@ -498,7 +498,7 @@ function FastFoodPopular({ items, r, currency }: { items: Array<{ item: MenuItem
               <div className="ff-card__body">
                 <p className="ff-card__name">{tx(item.name)}</p>
                 <div className="ff-card__row">
-                  <span className="ff-card__price">{money(item.price, currency || '$')}</span>
+                  <span className="ff-card__price">{money(item.price, currency || '£')}</span>
                   <button
                     type="button" className="ff-add" aria-label={`Add ${tx(item.name)}`}
                     disabled={!item.available}
@@ -636,7 +636,7 @@ function FastFoodMenu({
               </div>
               <div className="ff-row__end">
                 <span className="ff-row__price">
-                  <Ed numeric path={`${base}.price`} format={(v) => money(Number(v) || 0, currency || '$')} label="Product price" />
+                  <Ed numeric path={`${base}.price`} format={(v) => money(Number(v) || 0, currency || '£')} label="Product price" />
                 </span>
                 {editable ? (
                   <button
@@ -678,7 +678,7 @@ function FastFoodDrawer({
               <div key={`${line.itemId}-${sig}`} className="ff-line">
                 <div className="ff-line__info">
                   <p>{line.name}</p>
-                  <span className="ff-line__meta">{money(line.price, currency || '$')} × {line.qty}</span>
+                  <span className="ff-line__meta">{money(line.price, currency || '£')} × {line.qty}</span>
                 </div>
                 <div className="ff-qty">
                   <button type="button" aria-label="Decrease" onClick={() => cart.setQty(line.itemId, sig, line.qty - 1)}>−</button>
@@ -692,7 +692,7 @@ function FastFoodDrawer({
         </div>
         {cart.lines.length > 0 ? (
           <div className="ff-drawer__foot">
-            <div className="ff-total"><span>Total</span><span>{money(cart.subtotal, currency || '$')}</span></div>
+            <div className="ff-total"><span>Total</span><span>{money(cart.subtotal, currency || '£')}</span></div>
             <button type="button" className="ff-cta ff-checkout" onClick={onCheckout}>
               Proceed to Checkout <Ico path={ICON.arrow} />
             </button>
@@ -811,7 +811,7 @@ export function FastFoodMenuSite({
         >
           <Ico path={cart.count > 0 ? ICON.cart : ICON.arrow} />
           {cart.count > 0
-            ? <>Checkout · {cart.count} · {money(cart.subtotal, currency || '$')}</>
+            ? <>Checkout · {cart.count} · {money(cart.subtotal, currency || '£')}</>
             : <>Start your order</>}
         </button>
 

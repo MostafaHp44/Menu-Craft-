@@ -25,7 +25,8 @@ export interface HeroVariant {
 }
 
 export const HERO_VARIANTS: HeroVariant[] = [
-  { id: 'scroll-hero', name: 'Scroll Story', note: 'Current home · admin copy, colors & media · scroll reveals', align: 'center', font: 'montserrat', accent: '#0e0ad8', bg: '#08090b', glow: '#0e0ad8', chips: false, phoneMock: false, taglineRoam: false, bigType: 1 },
+  { id: 'editorial', name: 'Editorial (current)', note: 'Static hero · 4 modes (Noir / Light / Neon / Cream)', align: 'left', font: 'montserrat', accent: '#d9b87c', bg: '#0a0a0b', glow: '#d9b87c', chips: false, phoneMock: true, taglineRoam: false, bigType: 1 },
+  { id: 'scroll-hero', name: 'Scroll Story', note: 'Scroll reveals · admin copy, colors & media', align: 'center', font: 'montserrat', accent: '#0e0ad8', bg: '#08090b', glow: '#0e0ad8', chips: false, phoneMock: false, taglineRoam: false, bigType: 1 },
   { id: 'cinematic-stage', name: 'Cinematic Stage', note: 'Admin video · one headline · one CTA', align: 'left', font: 'montserrat', accent: '#0e0ad8', bg: '#08090b', glow: '#0e0ad8', chips: false, phoneMock: false, taglineRoam: false, bigType: 1.1 },
   { id: 'living-phones', name: 'Living Phones', note: 'Template videos inside the phones', align: 'center', font: 'montserrat', accent: '#0e0ad8', bg: '#08090b', glow: '#0e0ad8', chips: false, phoneMock: false, taglineRoam: false, bigType: 1 },
   { id: 'single-focus', name: 'Single Focus', note: 'One hero phone · one template video', align: 'left', font: 'montserrat', accent: '#0e0ad8', bg: '#08090b', glow: '#0e0ad8', chips: false, phoneMock: false, taglineRoam: false, bigType: 1 },

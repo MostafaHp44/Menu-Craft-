@@ -40,7 +40,7 @@ export function DabbaSite({
   restaurant,
   interactive = true,
   mode,
-  currency = 'USD',
+  currency = 'GBP',
   editable = false,
   onActiveChange,
   onCommit,

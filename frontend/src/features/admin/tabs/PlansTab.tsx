@@ -102,7 +102,7 @@ export default function PlansTab() {
                 >
                   <td className="py-4 text-[13.5px] text-ivory/90">{plan.name}</td>
                   <td className="py-4 text-[13.5px] font-mono text-ivory">
-                    {plan.price === 0 ? t('admin.free', { defaultValue: 'مجاني' }) : `$${plan.price}${t('common.perMonth')}`}
+                    {plan.price === 0 ? t('admin.free', { defaultValue: 'مجاني' }) : `£${plan.price}${t('common.perMonth')}`}
                   </td>
                   <td className="py-4 text-[13.5px] text-ivory/60">
                     {INTERVAL_I18N[plan.interval_type as IntervalValue]

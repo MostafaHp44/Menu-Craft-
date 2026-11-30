@@ -74,6 +74,7 @@ export const ar: Dict = {
     howItWorks: 'كيف تعمل',
     templates: 'القوالب',
     pricing: 'الأسعار',
+    plans: 'الباقات',
     faq: 'الأسئلة الشائعة',
     signIn: 'تسجيل الدخول',
     signUp: 'إنشاء حساب',
@@ -306,7 +307,7 @@ export const ar: Dict = {
     hidden: 'مخفي',
     emptyCategory: 'لا توجد أصناف في هذا القسم بعد',
     searchPh: 'ابحث في المنيو…',
-    priceUnit: '$',
+    priceUnit: '£',
   },
 
   payments: {
@@ -523,7 +524,7 @@ export const ar: Dict = {
       sub: 'حدّد السعر وحدود الاستخدام وحالة هذه الباقة.',
       name: 'اسم الباقة',
       namePlaceholder: 'مثال: بروفيشنال',
-      price: 'السعر (USD)',
+      price: 'السعر (GBP)',
       interval: 'نوع التجديد',
       maxSites: 'أقصى مطاعم (0 = غير محدود)',
       maxItems: 'أقصى أصناف (-1 = غير محدود)',

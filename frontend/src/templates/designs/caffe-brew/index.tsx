@@ -32,7 +32,7 @@ export function CaffeBrewSite({
   restaurant,
   interactive = true,
   mode,
-  currency = 'USD',
+  currency = 'GBP',
   editable = false,
   onActiveChange,
   onCommit,

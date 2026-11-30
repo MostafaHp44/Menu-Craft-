@@ -691,7 +691,7 @@ export function NoirBistroSite({ restaurant: r, mode, currency, editable = false
           style={{ left: '50%', bottom: '2.25rem', position: 'fixed', zIndex: 45, transform: 'translateX(-50%)', borderRadius: 999, padding: '0.65rem 1rem', fontWeight: 800, fontSize: '0.85rem', background: 'var(--nb-accent)', color: '#000', border: '0', boxShadow: '0 18px 40px -18px rgba(0,0,0,0.55)' }}
           onClick={() => { if (cartCount > 0) setCartOpen(true); else document.getElementById('nb-menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
         >
-          {cartCount > 0 ? `Checkout · ${cartCount} · ${money(cart.subtotal, currency || '$')}` : 'See the live menu'}
+          {cartCount > 0 ? `Checkout · ${cartCount} · ${money(cart.subtotal, currency || '£')}` : 'See the live menu'}
         </button>
 
         {cartOpen && interactive ? (

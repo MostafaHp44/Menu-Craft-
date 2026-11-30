@@ -60,7 +60,7 @@ export default function TemplateCheckoutOverlay({ restaurant: r, onClose, onPlac
             <button onClick={onClose} className="rounded-full bg-white/20 hover:bg-white/30 backdrop-blur text-white px-3.5 py-1.5 text-xs font-bold shadow transition">✕ Close</button>
           </div>
           <h2 className="text-2xl font-extrabold tracking-tight drop-shadow">Complete Your Order</h2>
-          <p className="mt-1 text-white/90 text-sm font-medium">{cart.subtotal.toFixed(2)} USD · {cart.count} item{cart.count > 1 ? 's' : ''}</p>
+          <p className="mt-1 text-white/90 text-sm font-medium">£{cart.subtotal.toFixed(2)} · {cart.count} item{cart.count > 1 ? 's' : ''}</p>
         </div>
 
         <div className="px-8 pb-8 pt-6 space-y-5">

@@ -31,7 +31,9 @@ import NotFound from './features/marketing/NotFound.tsx'
 import SignIn from './features/auth/SignIn.tsx'
 import WorkerBoard from './features/worker/WorkerBoard.tsx'
 import TemplatePreview from './features/marketing/TemplatePreview.tsx'
+import TemplateDetails from './features/marketing/TemplateDetails.tsx'
 import Templates from './features/marketing/Templates.tsx'
+import NavbarLab from './features/marketing/NavbarLab.tsx'
 import LiveLayout, { RoleGate, WorkspaceHome } from './features/live/LiveLayout.tsx'
 import LiveLogin from './features/live/LiveLogin.tsx'
 import LiveOverview from './features/live/OverviewPage.tsx'
@@ -88,6 +90,9 @@ export default function App() {
           <Route path="/plans" element={<PlansPage />} />
           <Route path="/templates" element={<Templates />} />
           <Route path="/templates/:id" element={<TemplatePreview />} />
+          <Route path="/templates/:id/details" element={<TemplateDetails />} />
+          {/* معمل تصميم الناف بار — صفحة معاينة خارجية، مش مربوطة بالموقع */}
+          <Route path="/navbar-lab" element={<NavbarLab />} />
           <Route path="/signin" element={<SignIn />} />
           {/* المحرر البصري — متاح للجيست كتجربة (التسجيل بيظهر فقط عند الـ Publish
               عبر AuthModal داخل المحرر)، والداشبورد نفسه بيظل محمي بـ PanelGate */}

@@ -202,7 +202,7 @@ export default function SubscriptionRequestsPage() {
                       ? '—'
                       : Number(row.price) === 0
                         ? 'Free'
-                        : `$${Number(row.price).toFixed(2)} / mo`
+                        : `£${Number(row.price).toFixed(2)} / mo`
                   return (
                     <li key={row.id}>
                       <Card className="p-5">

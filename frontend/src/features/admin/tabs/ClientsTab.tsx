@@ -83,7 +83,7 @@ export default function ClientsTab({ onOpenSales }: { onOpenSales: (id: string) 
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard tone="dark" label="Restaurants" value={String(data.length)} icon="users" />
         <StatCard tone="dark" label="Active Subscriptions" value={String(activeSubs)} icon="card" />
-        <StatCard tone="dark" label="MRR" value={`$${mrr.toFixed(0)}`} icon="trendUp" />
+        <StatCard tone="dark" label="MRR" value={`£${mrr.toFixed(0)}`} icon="trendUp" />
       </div>
 
       {/* Table card */}

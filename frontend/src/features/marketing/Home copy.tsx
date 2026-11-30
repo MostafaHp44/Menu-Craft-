@@ -1070,7 +1070,7 @@ function Pricing({
 
               <div className="mt-5 flex items-end gap-2">
                 <span className="display-serif text-[52px] leading-none">
-                  {plan.price === 0 ? t('home.pricing.free') : `$${plan.price}`}
+                  {plan.price === 0 ? t('home.pricing.free') : `£${plan.price}`}
                 </span>
                 <span
                   className={cx(

@@ -19,6 +19,7 @@ const en = {
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       dashboardDemo: 'Open Dashboard Demo',
+      theme: 'Theme',
     },
 
     /* ------------------------------- footer ------------------------------- */
@@ -87,6 +88,7 @@ const en = {
       scrollHint: 'Scroll inside the device',
       layoutMeta: '{header} header · {menu} menu',
       aboutEyebrow: 'About this design',
+      viewDetails: 'View details',
       palette: 'Palette',
       typography: 'Typography',
       sections: 'Sections',
@@ -250,6 +252,7 @@ const ar: Deep<typeof en> = {
       openMenu: 'فتح القائمة',
       closeMenu: 'إغلاق القائمة',
       dashboardDemo: 'فتح لوحة التحكم التجريبية',
+      theme: 'المظهر',
     },
 
     footer: {
@@ -315,6 +318,7 @@ const ar: Deep<typeof en> = {
       scrollHint: 'مرّر داخل الجهاز',
       layoutMeta: '{header} رأس · {menu} قائمة',
       aboutEyebrow: 'عن هذا التصميم',
+      viewDetails: 'عرض التفاصيل',
       palette: 'لوحة الألوان',
       typography: 'الخطوط',
       sections: 'الأقسام',
@@ -474,6 +478,7 @@ const ku: Deep<typeof en> = {
       openMenu: 'لیستەکە بکەرەوە',
       closeMenu: 'لیستەکە دابخە',
       dashboardDemo: 'داشبۆردی نموونە بکەرەوە',
+      theme: 'ڕووکار',
     },
 
     footer: {
@@ -540,6 +545,7 @@ const ku: Deep<typeof en> = {
       scrollHint: 'لە ناو ئامێرەکەدا بگۆڕە',
       layoutMeta: '{header} سەرەتا · {menu} مینیۆ',
       aboutEyebrow: 'دەربارەی ئەم دیزاینە',
+      viewDetails: 'بینینی وردەکارییەکان',
       palette: 'ڕەنگەکان',
       typography: 'فۆنتەکان',
       sections: 'بەشەکان',

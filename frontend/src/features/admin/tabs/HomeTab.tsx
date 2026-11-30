@@ -1,20 +1,6 @@
 import { useI18n } from '../../../shared/i18n'
-import { Badge, StatCard } from '../../../shared/ui/ui.tsx'
-import { DarkEmpty, Panel, PanelHeading } from '../parts.tsx'
-import { useAdminData } from '../useAdminData.ts'
-import { money } from '../../../shared/lib/utils.ts'
+import { Panel, PanelHeading } from '../parts.tsx'
 import HomeHeroEditor from './HomeHeroEditor.tsx'
-
-type AdminClientRow = {
-  id: string
-  name: string
-  slug: string
-  owner_name?: string
-  owner_email?: string
-  status?: string
-  subscription_status?: string
-  price?: number
-}
 
 export default function HomeTab() {
   const { t } = useI18n()
