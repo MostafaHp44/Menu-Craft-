@@ -15,77 +15,78 @@ export default function MiniMenuScreen({ templateId, className = '' }: Props) {
   const items = tpl.sampleMenu?.[0]?.items || []
   const root = `h-full w-full overflow-hidden ${className}`
 
-  if (templateId === 'caffe-brew') {
-    const featured = items.find((i) => i.featured) || items[0]
+  if (templateId === 'kfc') {
+    const cats = tpl.sampleMenu?.map((c) => c.name) || []
     return (
-      <div dir="ltr" className={`${root} bg-[#0b3b2c] text-white`}>
-        <div className="px-2 pt-2 text-center sm:px-3 sm:pt-3">
-          <div className="font-serif text-[8px] italic text-[#e9a23b] sm:text-[11px]">Our Menu</div>
-          <div className="mt-1 text-[10px] font-extrabold leading-[1.05] tracking-[0.02em] sm:text-[15px]">
-            YOUR FAVORITE BREWS AND BITES, ALL IN ONE MENU
-          </div>
-          <div className="mt-2 flex justify-center gap-1 sm:mt-3 sm:gap-1.5">
-            <span className="rounded-full bg-[#e9a23b] px-2 py-[3px] text-[6px] font-bold text-[#0b3b2c] sm:px-3 sm:text-[8px]">All</span>
-            {['Espresso', 'Italian', 'Drinks'].map((c) => (
-              <span key={c} className="rounded-full border border-white/45 px-1.5 py-[3px] text-[6px] text-white/90 sm:px-2.5 sm:text-[8px]">{c}</span>
-            ))}
-          </div>
+      <div dir="ltr" className={`${root} relative bg-[#ffffff] text-[#161616]`}>
+        <div className="flex items-center justify-between bg-[#e4002b] px-2 py-1.5 sm:px-3 sm:py-2">
+          <span className="font-[Anton,sans-serif] text-[9px] tracking-[0.06em] text-white sm:text-[13px]">DIGITAL</span>
+          <span className="rounded-[4px] bg-white/95 px-1.5 py-[2px] text-[5px] font-extrabold text-[#e4002b] sm:px-2.5 sm:text-[7px]">EAT IN</span>
         </div>
-        <div className="mx-2 mt-2 h-[86px] overflow-hidden rounded-[6px] sm:mx-3 sm:mt-3 sm:h-[130px] lg:h-[150px]">
-          <img src={featured?.image} alt="" className="h-full w-full object-cover" />
-        </div>
-        <div className="mx-2 mt-2 rounded-[7px] bg-white p-2 text-[#0b3b2c] sm:mx-3 sm:mt-3 sm:p-3">
-          <div className="text-[7px] tracking-[0.18em] text-[#e9a23b] sm:text-[9px]">★★★★★</div>
-          <div className="mt-1 text-[10px] font-bold sm:text-[14px]">{featured?.name}</div>
-          <div className="mt-1 line-clamp-2 text-[6px] leading-[1.5] text-[#5d6a62] sm:text-[8px]">{featured?.description}</div>
-          <div className="mt-2 flex items-center justify-between gap-2">
-            <span className="text-[9px] font-extrabold sm:text-[12px]">{money(featured?.price || 0)}</span>
-            <span className="rounded-full bg-[#0b3b2c] px-2 py-1 text-[6px] font-bold text-white sm:px-3 sm:text-[8px]">Add to cart</span>
-          </div>
-        </div>
-        <div className="mx-2 mt-2 h-[52px] overflow-hidden rounded-[6px] sm:mx-3 sm:mt-3 sm:h-[80px]">
-          <img src={tpl.previewImage} alt="" className="h-full w-full object-cover" />
-        </div>
-      </div>
-    )
-  }
-
-  if (templateId === 'basta') {
-    const dish = items[0]
-    return (
-      <div dir="ltr" className={`${root} bg-[#f2eae3] text-[#1a1714]`}>
-        <div className="flex items-center justify-between px-2 pt-2 sm:px-3 sm:pt-3">
-          <div className="font-serif text-[11px] font-bold tracking-tight sm:text-[17px]">
-            <span className="text-[#e23b2e]">B</span>asta
-          </div>
-          <div className="flex items-center gap-1 text-[6px] font-semibold sm:gap-1.5 sm:text-[8px]">
-            <span className="text-[9px] sm:text-[12px]">🛍</span> Order now
-          </div>
-        </div>
-        <div className="mt-3 px-2 text-[15px] font-bold leading-[1.02] tracking-[-0.04em] sm:mt-5 sm:px-3 sm:text-[24px] lg:text-[28px]">
-          it&apos;s not just Food, It&apos;s an Experience.
-        </div>
-        <div className="mt-2 flex items-center gap-1.5 px-2 sm:mt-3 sm:gap-2 sm:px-3">
-          <span className="rounded-full bg-[#e23b2e] px-2.5 py-1 text-[6px] font-bold text-white sm:px-4 sm:text-[8px]">View menu</span>
-          <span className="rounded-full border border-[#1a1714]/25 bg-white px-2.5 py-1 text-[6px] font-bold sm:px-4 sm:text-[8px]">Book a table</span>
-        </div>
-        <div className="mt-3 flex items-center gap-1 px-2 sm:mt-4 sm:gap-1.5 sm:px-3">
-          <span className="text-[6px] font-bold sm:text-[8px]">Reviews</span>
-          {['AM', 'SK', 'JD', '45+'].map((a) => (
-            <span key={a} className="flex h-3 w-3 items-center justify-center rounded-full bg-[#3c4a3f] text-[4px] font-bold text-white sm:h-5 sm:w-5 sm:text-[6px]">{a}</span>
+        <div className="flex gap-1 overflow-hidden px-2 pt-2 sm:px-3 sm:pt-3">
+          <span className="shrink-0 rounded-full bg-[#e4002b] px-2 py-[3px] text-[6px] font-bold text-white sm:px-3 sm:text-[8px]">🔥 {cats[0]}</span>
+          {cats.slice(1, 3).map((c) => (
+            <span key={c} className="shrink-0 rounded-full border border-black/12 px-1.5 py-[3px] text-[6px] text-black/70 sm:px-2.5 sm:text-[8px]">{c}</span>
           ))}
-          <span className="text-[6px] text-[#e9a23b] sm:text-[8px]">★★★★★</span>
         </div>
-        <div className="relative mx-2 mt-2 h-[150px] overflow-hidden rounded-[8px] sm:mx-3 sm:mt-3 sm:h-[220px]">
-          <img src={tpl.previewImage} alt="" className="h-full w-full object-cover" />
-          <div className="absolute -bottom-2 -left-2 h-10 w-10 rounded-full sm:h-16 sm:w-16" style={{ background: `radial-gradient(circle at 40% 40%, rgba(255,255,255,.5), transparent 70%)` }} />
-          <div className="absolute end-1 top-1 rounded bg-white/85 px-1.5 py-0.5 text-[5px] font-bold text-[#e23b2e] sm:text-[7px]">5% OFF</div>
+        <div className="mt-2 grid grid-cols-2 gap-1.5 px-2 sm:mt-3 sm:gap-2 sm:px-3">
+          {items.slice(0, 2).map((item) => (
+            <div key={item.id} className="overflow-hidden rounded-[7px] border border-black/10 bg-white shadow-[0_2px_8px_rgba(0,0,0,.07)]">
+              <img src={item.image} alt="" className="h-[46px] w-full object-cover sm:h-[70px]" />
+              <div className="p-1.5 sm:p-2">
+                <div className="line-clamp-2 text-[6px] font-extrabold leading-tight sm:text-[9px]">{item.name}</div>
+                <div className="mt-1 flex items-center justify-between gap-1">
+                  <span className="text-[7px] font-black text-[#e4002b] sm:text-[11px]">{money(item.price)}</span>
+                  <span className="rounded-[4px] bg-[#e4002b] px-1.5 py-[2px] text-[5px] font-bold text-white sm:px-2 sm:text-[7px]">ADD</span>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="mt-1 px-2 text-[6px] text-[#6d655d] sm:px-3 sm:text-[8px]">{dish?.name} · {money(dish?.price || 0)}</div>
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-black/10 bg-[#f6f6f6] px-2 py-1.5 sm:px-3 sm:py-2">
+          <span className="text-[5px] font-semibold text-black/55 sm:text-[8px]">Cancel order</span>
+          <span className="rounded-[5px] bg-[#e4002b] px-2 py-[3px] text-[5px] font-extrabold text-white sm:px-3 sm:text-[8px]">🧺 Basket · {money(items[0]?.price || 0)}</span>
+        </div>
       </div>
     )
   }
 
+  if (templateId === 'genz') {
+    const catNames = tpl.sampleMenu?.map((c) => c.name) || []
+    return (
+      <div dir="ltr" className={`${root} bg-[#ffffff] text-[#1c1c1e]`}>
+        <div className="flex items-center justify-between px-2 pt-2 sm:px-3 sm:pt-3">
+          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#e8385a] text-[6px] font-black text-white sm:h-6 sm:w-6 sm:text-[8px]">{tpl.sample.logoText}</span>
+          <span className="flex-1 rounded-full bg-black/[0.06] px-2 py-[3px] text-[5px] text-black/45 sm:px-3 sm:text-[7px]">🔍 Search the menu…</span>
+        </div>
+        <div className="mt-2 flex gap-1 overflow-hidden px-2 sm:mt-3 sm:px-3">
+          <span className="shrink-0 rounded-full bg-[#e8385a] px-2 py-[3px] text-[6px] font-bold text-white sm:px-3 sm:text-[8px]">All</span>
+          {catNames.slice(0, 3).map((c) => (
+            <span key={c} className="shrink-0 rounded-full border border-black/12 px-1.5 py-[3px] text-[6px] text-black/70 sm:px-2.5 sm:text-[8px]">{c}</span>
+          ))}
+        </div>
+        <div className="mt-2 space-y-1.5 px-2 sm:mt-3 sm:space-y-2.5 sm:px-3">
+          {items.slice(0, 3).map((item) => (
+            <div key={item.id} className="flex items-center gap-1.5 rounded-[9px] border border-black/[0.07] bg-white p-1.5 sm:gap-2.5 sm:rounded-[12px] sm:p-2.5">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1">
+                  <span className="truncate text-[7px] font-extrabold sm:text-[11px]">{item.name}</span>
+                  {item.popular ? <span className="rounded-[4px] bg-[#e8385a] px-1 text-[4px] font-bold text-white sm:text-[6px]">POPULAR</span> : null}
+                </div>
+                <div className="line-clamp-1 text-[5px] text-black/50 sm:text-[7px]">{item.description}</div>
+                <div className="mt-0.5 text-[7px] font-black text-[#e8385a] sm:text-[11px]">{money(item.price)}</div>
+              </div>
+              <img src={item.image} alt="" className="h-[34px] w-[34px] shrink-0 rounded-[6px] object-cover sm:h-[54px] sm:w-[54px] sm:rounded-[9px]" />
+            </div>
+          ))}
+        </div>
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-black/10 bg-white px-2 py-1.5 sm:px-3 sm:py-2">
+          <span className="text-[5px] text-black/50 sm:text-[8px]">🛍 Bag · 2</span>
+          <span className="rounded-full bg-[#e8385a] px-2 py-[3px] text-[5px] font-bold text-white sm:px-3 sm:text-[8px]">Checkout</span>
+        </div>
+      </div>
+    )
+  }
   // aurum-lounge (and fallback) — dark fine-dining menu
   const catNames = tpl.sampleMenu?.map((c) => c.name) || []
   return (

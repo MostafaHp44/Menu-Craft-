@@ -65,8 +65,16 @@ async function findBackendSiteSlug(backendRid: string | null | undefined): Promi
   }
 }
 
+/** الجلسة الحالية سليمة ومصرّح لها بالكتابة على السيرفر؟ */
+function isSignedIn(): boolean {
+  const auth = useBackendAuth.getState()
+  return auth.status === 'ready' && Boolean(auth.user)
+}
+
 async function pushSiteConfig(draft: Restaurant, publish: boolean, includeMenu = true): Promise<void> {
   if (!draft.slug) return
+  // الضيف (بلا جلسة) لا يُدفع شيء للسيرفر — الحفظ يبقى محليًا بدون أخطاء توكن
+  if (!isSignedIn()) return
   const fail = (message: string) => {
     useStore.getState().showToast({
       title: publish ? 'Publish failed' : 'Server save failed',
@@ -257,9 +265,7 @@ function scheduleAutoSave() {
   autoSaveTimer = setTimeout(() => {
     const d = useStore.getState().draft
     /* الحفظ التلقائي يشتغل فقط للمستخدم الموثّق — بدون جلسة يخطئ الطلب ويسبب توستات خطأ متكررة */
-    const auth = useBackendAuth.getState()
-    const signedIn = auth.status === 'ready' && Boolean(auth.user)
-    if (d && d.slug && signedIn) {
+    if (d && d.slug && isSignedIn()) {
       void pushSiteConfig(d, false, false)
     }
   }, 1500)
@@ -277,9 +283,7 @@ function scheduleSavedSync(restaurantId?: string) {
   savedSyncTimer = setTimeout(() => {
     savedSyncTimer = null
     const s = useStore.getState()
-    const auth = useBackendAuth.getState()
-    const signedIn = auth.status === 'ready' && Boolean(auth.user)
-    if (!signedIn) return
+    if (!isSignedIn()) return
     const targetId = restaurantId ?? s.activeId
     const restaurant = s.restaurants.find((r) => r.id === targetId)
     if (restaurant?.slug) {
@@ -416,6 +420,7 @@ export const useStore = create<AppState>()(
         const current = useStore.getState().draft
         if (!current) return
         const saved: Restaurant = { ...current, updatedAt: new Date().toISOString() }
+        const signedIn = isSignedIn()
         set((s) => ({
           restaurants: s.restaurants.map((r) => (r.id === saved.id ? saved : r)),
           draft: saved,
@@ -425,12 +430,14 @@ export const useStore = create<AppState>()(
           toast: {
             id: ++toastCounter,
             title: 'Draft saved',
-            message: `${saved.name} is up to date in your dashboard.`,
+            message: signedIn
+              ? `${saved.name} is up to date in your dashboard.`
+              : 'Saved on this device — sign in to sync it to your dashboard.',
             tone: 'success',
           },
         }))
         // نسخ الإعداد الكامل إلى قاعدة البيانات تحت نفس الـ slug (بدون نافذة تسجيل)
-        void pushSiteConfig(saved, false)
+        if (signedIn) void pushSiteConfig(saved, false)
       },
 
       publishDemo: () => {
@@ -442,6 +449,7 @@ export const useStore = create<AppState>()(
           status: 'published',
           updatedAt: new Date().toISOString(),
         }
+        const signedIn = isSignedIn()
         set((s) => ({
           restaurants: s.restaurants.map((r) => (r.id === saved.id ? saved : r)),
           draft: saved,
@@ -451,12 +459,14 @@ export const useStore = create<AppState>()(
           toast: {
             id: ++toastCounter,
             title: 'Site published',
-            message: `${saved.slug} is showing your latest changes.`,
+            message: signedIn
+              ? `${saved.slug} is showing your latest changes.`
+              : 'Preview updated on this device — sign in to publish it online.',
             tone: 'success',
           },
         }))
         // النشر يكتب المنيو والإعداد في النسخة المنشورة (published_menu) فورًا
-        void pushSiteConfig(saved, true)
+        if (signedIn) void pushSiteConfig(saved, true)
       },
 
       discardDraft: () => { cancelAutoSave(); return set({ draft: null, dirty: false, past: [], future: [] }) },

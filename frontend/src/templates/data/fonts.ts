@@ -59,6 +59,13 @@ export const FONTS: FontOption[] = [
     category: 'Sans serif',
     note: 'Arabic & Kurdish native',
   },
+  {
+    id: 'anton',
+    name: 'Anton',
+    stack: 'Anton, "Cairo", system-ui, sans-serif',
+    category: 'Sans serif',
+    note: 'Condensed display, poster headlines',
+  },
 ]
 
 export function fontStack(id: FontId): string {

@@ -187,7 +187,7 @@ export function buildRestaurant(
     address: r.address || '',
     hours,
     socials: normalizeSocials(r.socials as any),
-    templateId: r.templateId || 'kreme-deals',
+    templateId: r.templateId || 'genz',
     design,
     menu: buildMenu(data.menu || [], resolvedLang),
     status: (r.status === 'published' ? 'published' : 'draft') as

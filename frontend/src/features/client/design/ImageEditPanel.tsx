@@ -5,6 +5,9 @@ import { Badge, Button, Field, Input, Img, Select } from '../../../shared/ui/ui.
 import { MediaPickerModal, loadClientUploads } from '../../../shared/ui/MediaPicker.tsx'
 import { cx } from '../../../shared/lib/utils.ts'
 import { useStore } from '../../../shared/store/useStore.ts'
+import { useBackendAuth } from '../../../shared/store/useBackendAuth.ts'
+import { useUploads } from '../../../shared/store/useUploads.ts'
+import { fileToDataUrl, ImageUploadError } from '../../../shared/lib/imageUpload.ts'
 import { useI18n, type TKey } from '../../../shared/i18n'
 
 const POSITION_GRID: Array<{ row: number; col: number; value: string; labelKey: TKey | string }> = [
@@ -33,13 +36,31 @@ const POSITION_LABEL: Record<string, Record<'en' | 'ar' | 'ku', string>> = {
   'right center': { en: 'Center Right', ar: 'وسط يمين', ku: 'ناوەڕاستی ڕاست' },
 }
 
+/**
+ * Signed-in → server upload (media lives outside localStorage).
+ * Guest / expired session / offline → the same local pipeline `ImagePicker`
+ * uses (`fileToDataUrl`), so editing never dies on a raw "توكن" 401.
+ */
 async function uploadToServer(file: File): Promise<string> {
-  const form = new FormData()
-  form.append('file', file)
-  const res = await fetch(apiUrl('/api/uploads'), { method: 'POST', body: form, credentials: 'include' })
-  const json = await res.json().catch(() => null)
-  if (!res.ok || !json?.ok) throw new Error(json?.error || `Upload failed: ${res.status}`)
-  return json.data.url as string
+  const auth = useBackendAuth.getState()
+  if (auth.status === 'ready' && auth.user) {
+    let res: Response | null = null
+    let json: { ok?: boolean; error?: string; data?: { url?: string } } | null = null
+    try {
+      const form = new FormData()
+      form.append('file', file)
+      res = await fetch(apiUrl('/api/uploads'), { method: 'POST', body: form, credentials: 'include' })
+      json = await res.json().catch(() => null)
+    } catch {
+      res = null // شبكة مقطوعة → المسار المحلي بالأسفل
+    }
+    if (res) {
+      if (res.ok && json?.ok) return json.data?.url as string
+      // 401 = الجلسة انتهت أثناء التعديل → نرجع للنسخة المحلية بدل خطأ التوكن
+      if (res.status !== 401) throw new Error(json?.error || `Upload failed: ${res.status}`)
+    }
+  }
+  return fileToDataUrl(file)
 }
 
 export function ImageEditPanel({
@@ -77,10 +98,22 @@ export function ImageEditPanel({
     setBusy(true)
     try {
       const url = await uploadToServer(file)
+      // نسخة محلية (data:) تُسجَّل في مكتبة الرفعات نفسها مثل ImagePicker
+      if (url.startsWith('data:')) useUploads.getState().add(url)
       onChange(url)
       showToast({ tone: 'success', title: t('design.imageEdit.uploaded') })
     } catch (e: any) {
-      showToast({ tone: 'error', title: (e?.message as string) || t('design.imageEdit.uploadFailed') })
+      const message =
+        e instanceof ImageUploadError
+          ? t(
+              e.code === 'tooLarge'
+                ? 'images.uploadTooLarge'
+                : e.code === 'type'
+                  ? 'images.uploadTypeError'
+                  : 'images.uploadFailed'
+            )
+          : ((e?.message as string) || t('design.imageEdit.uploadFailed'))
+      showToast({ tone: 'error', title: message })
     } finally {
       setBusy(false)
     }

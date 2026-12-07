@@ -746,7 +746,7 @@ function Workflow({
 
       <div className="page pb-20 lg:pb-28">
         <div className="flex justify-center">
-          <Button onClick={() => onCustomize('kreme-deals')} variant="outline" icon="sparkles">
+          <Button onClick={() => onCustomize('genz')} variant="outline" icon="sparkles">
             {t('home.workflow.startWith', { name: 'Kreme Deals' })}
           </Button>
         </div>
@@ -1119,7 +1119,7 @@ function Pricing({
                   full
                   size="lg"
                   variant={plan.highlight ? 'accent' : 'outline'}
-                  onClick={() => onCustomize('kreme-deals')}
+                  onClick={() => onCustomize('genz')}
                 >
                   {plan.price === 0
                     ? t('home.pricing.startFree')

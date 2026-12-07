@@ -301,7 +301,7 @@ function Pricing({ onCustomize }: { onCustomize: (id: string) => void }) {
 /* ------------------------------------------------------------------ */
 function FinalCta({ onCustomize }: { onCustomize: (id: string) => void }) {
   const { t } = useI18n()
-  const image = getTemplate('basta')?.previewImage || '/images/food/food-04.jpg'
+  const image = getTemplate('genz')?.previewImage || '/images/food/food-04.jpg'
 
   return (
     <section className="pb-16 sm:pb-20 lg:pb-24">

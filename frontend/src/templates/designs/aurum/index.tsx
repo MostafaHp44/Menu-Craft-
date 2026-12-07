@@ -157,6 +157,8 @@ export function AurumSite({
     '--au-line': colors.border || '#26262B',
   } as React.CSSProperties
   const isOpen = isOpenNow(restaurant.hours)
+  /* إظهار/إخفاء الكتل من لوحة «الأقسام» — الغياب = ظاهر (توافق مع القوالب القديمة) */
+  const secOn = (id: string) => restaurant.design?.sections?.find((s) => s.id === id)?.enabled ?? true
   const grouped = cat === 'all' && !q && filter === 'all'
   const phone = restaurant.phone || ''
   const whatsappHref = phone ? `https://wa.me/${phone.replace(/\D/g, '')}` : null
@@ -249,7 +251,7 @@ export function AurumSite({
         <div>
           <Ed as="h1" className="au-name" path="name" fallback={name} />
           {tx(restaurant.tagline) ? <Ed as="div" className="au-sub" path="tagline" fallback={tx(restaurant.tagline) || ''} /> : null}
-          {restaurant.hours?.[0] ? (
+          {secOn('hours') && restaurant.hours?.[0] ? (
             <div className="au-hrs">
               <Ed as="span" path="hours.0.day" fallback={restaurant.hours[0].day} />:{' '}
               <Ed as="span" path="hours.0.hours" fallback={restaurant.hours[0].hours} />
@@ -347,7 +349,7 @@ export function AurumSite({
       </div>
       </div>
 
-      {whatsappHref ? (
+      {secOn('contact') && whatsappHref ? (
         <a className="au-wa" href={whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.2.4-.2.6-.1l2 .9c.3.1.4.2.5.3.1.2.1.8-.1 1.3z" /></svg>
         </a>
@@ -360,7 +362,7 @@ export function AurumSite({
         <button className="au-tab" onClick={() => document.getElementById('au-q')?.focus()}>
           <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>{t('templateUi.search')}
         </button>
-        {phone ? (
+        {secOn('contact') && phone ? (
           <a className="au-tab" href={`tel:${phone.replace(/[^\d+]/g, '')}`}>
             <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>{t('templateUi.call')}
           </a>

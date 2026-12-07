@@ -3,7 +3,7 @@
  *
  * DB-backed per-template overrides merged on top of the stock definitions in
  * `frontend/src/templates/data/templates.ts`. Keys are base_template_id values
- * (stock ids like `kreme-deals` or custom template row ids).
+ * (stock ids like `genz` or custom template row ids).
  *
  * - hero_title / hero_subtitle: texts on the hero section
  * - hero_image / hero_image_mobile: background images (desktop 16:9, mobile 9:16)
@@ -37,7 +37,7 @@ const overrideSchema = z.object({
       spacing: z.union([z.literal(0), z.literal(1), z.literal(2)]).optional(),
       aspect: z.enum(['square', 'portrait', 'landscape', 'wide']).optional(),
       theme: z.enum(['light', 'dark', 'warm', 'custom']).optional(),
-      variant: z.enum(['classic', 'krispy']).optional(),
+      variant: z.enum(['classic', 'krispy', 'aurum', 'genz', 'kfc']).optional(),
     }).optional(),
   }).optional().nullable(),
 }).passthrough();

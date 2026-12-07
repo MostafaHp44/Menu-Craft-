@@ -1,202 +1,20 @@
 ﻿import type {
-  ColorSet,
   DesignConfiguration,
-  LayoutConfig,
-  MenuCategory,
-  MenuItem,
-  SectionId,
-  SectionState,
   TemplateCategory,
   TemplateDefinition,
-  TypographyConfig,
 } from '../../shared/lib/types.ts'
-import { IMG } from '../../shared/lib/images.ts'
 import { aurumLoungeDefinition } from '../designs/aurum/data.ts'
-import { caffeBrewDefinition } from '../designs/caffe-brew/data.ts'
-import { bastaDefinition } from '../designs/basta/data.ts'
-import { dabbaDefinition } from '../designs/dabba/data.ts'
-import { fastFoodMenuDefinition } from '../designs/fast-food-menu/data.ts'
-import { dessertsMenuDefinition } from '../designs/desserts-menu/data.ts'
-import { tavernDefinition } from '../designs/tavern/data.ts'
+import { genzDefinition } from '../designs/genz/data.ts'
+import { kfcDefinition } from '../designs/kfc/data.ts'
 
 /* ------------------------------------------------------------------ *
- * Design construction helpers â€” every template is assembled from the
- * same building blocks so the renderer stays generic.
- * ------------------------------------------------------------------ */
-
-const BASE: DesignConfiguration = {
-  colors: {
-    primary: '#1B1714',
-    secondary: '#7D7263',
-    accent: '#E8571F',
-    background: '#FAF7F1',
-    text: '#1B1714',
-    card: '#FFFFFF',
-    button: '#1B1714',
-  },
-  typography: {
-    heading: 'playfair',
-    body: 'inter',
-    menu: 'inter',
-    headingScale: 1,
-    bodyScale: 1,
-    headingWeight: 600,
-    lineHeight: 1.65,
-  },
-  layout: {
-    header: 'split',
-    hero: 'editorial',
-    menuLayout: 'grid',
-    card: 'bordered',
-    radius: 14,
-    spacing: 1,
-    aspect: 'landscape',
-    theme: 'light',
-  },
-  sections: [],
-}
-
-const SECTION_ORDER: SectionId[] = ['featured', 'menu', 'about', 'gallery', 'hours', 'contact']
-
-function makeSections(): SectionState[] {
-  return SECTION_ORDER.map((id) => ({ id, enabled: true }))
-}
-
-function makeDesign(over: {
-  colors?: Partial<ColorSet>
-  typography?: Partial<TypographyConfig>
-  layout?: Partial<LayoutConfig>
-}): DesignConfiguration {
-  // keep variant aligned with layout override
-  return {
-    colors: { ...BASE.colors, ...over.colors },
-    typography: { ...BASE.typography, ...over.typography },
-    layout: { ...BASE.layout, ...over.layout },
-    sections: makeSections(),
-  }
-}
-
-let seedCounter = 0
-function item(
-  name: string,
-  description: string,
-  price: number,
-  image: string,
-  extra: Partial<MenuItem> = {}
-): MenuItem {
-  seedCounter += 1
-  return {
-    id: `seed-item-${seedCounter}`,
-    name,
-    description,
-    price,
-    compareAt: null,
-    image,
-    featured: false,
-    popular: false,
-    available: true,
-    ...extra,
-  }
-}
-
-let catCounter = 0
-function category(name: string, note: string, items: MenuItem[]): MenuCategory {
-  catCounter += 1
-  return { id: `seed-cat-${catCounter}`, name, note, items }
-}
-
-/* ------------------------------------------------------------------ *
- * The two stock template definitions
+ * Stock template definitions
  * ------------------------------------------------------------------ */
 
 export const TEMPLATES: TemplateDefinition[] = [
-  
-  {
-    id: 'kreme-deals',
-    name: 'Kreme Deals',
-    category: 'Dessert',
-    tagline: 'Better together — dozen, minis and combos.',
-    description:
-      'A deal-first donut template: fullscreen hero, red banner chips and list rows that look like a promo board. Perfect for bundle offers.',
-    personality: 'Deal · Bold · Promo',
-    tags: ['Deals', 'Combos', 'Dozen'],
-    featured: false,
-    chips: ['#006241', '#C8102E', '#F5F5F5'],
-    previewImage: IMG.tableSpread,
-    heroImage: IMG.tableSpread,
-    gallery: [IMG.tableSpread, IMG.chocolateCake, IMG.cupcakes, IMG.cookies],
-    sample: {
-      name: 'Kreme Deals',
-      slug: 'kremedeals',
-      tagline: 'Better together — dozen, minis and combos.',
-      description: 'Dozen deals, minis by the box and better-together combos.',
-      logoText: 'KD',
-      logoStyle: 'wordmark',
-      phone: '+20 2 555 0188',
-      email: 'deals@kremedeals.demo',
-      address: 'Deal Street, Cairo',
-      hours: [
-        { day: 'Daily', hours: '08:00 – 23:00' },
-      ],
-      socials: { instagram: '@kremedeals', facebook: 'kremedeals', website: 'deals.example.com' },
-    },
-    sampleMenu: [
-      category('Doughnuts — Best Deal', 'Dozen deals', [
-        item('Dozen — 35% OFF', 'Twelve donuts, assorted', 299, IMG.chocolateCake, { featured: true }),
-        item('Half Dozen — 25% OFF', 'Six donuts, assorted', 179, IMG.cupcakes, { popular: true }),
-        item('Better Together — £99', 'Coffee + donut', 99, IMG.icedCoffee, { featured: true }),
-        item('Better Together — £119', 'Cold drink + chocolate donut', 119, IMG.cappuccino),
-      ]),
-      category('Minis', 'Boxes', [
-        item('Assorted 4 Minis', '', 125, IMG.cupcakes),
-        item('Assorted 16 Minis', '', 370, IMG.chocolateCake, { popular: true }),
-      ]),
-    ],
-    defaultDesign: makeDesign({
-      colors: {
-        primary: '#006241',
-        secondary: '#004D32',
-        accent: '#C8102E',
-        background: '#FFFFFF',
-        text: '#006241',
-        card: '#FFFFFF',
-        button: '#C8102E',
-        border: '#E6E6E6',
-      },
-      typography: {
-        heading: 'montserrat',
-        body: 'inter',
-        menu: 'montserrat',
-        headingScale: 1.15,
-        bodyScale: 1,
-        headingWeight: 800,
-        lineHeight: 1.45,
-      },
-      layout: {
-        header: 'split',
-        hero: 'fullscreen',
-        menuLayout: 'list',
-        card: 'elevated',
-        radius: 10,
-        spacing: 1,
-        aspect: 'wide',
-        theme: 'custom',
-        variant: 'krispy',
-      },
-    }),
-    usageCount: 0,
-  },
-
+  genzDefinition,
   aurumLoungeDefinition,
-  caffeBrewDefinition,
-  bastaDefinition,
-  dabbaDefinition,
-  tavernDefinition,
-  fastFoodMenuDefinition,
-  dessertsMenuDefinition,
-
-
-
+  kfcDefinition,
 ]
 
 /* ------------------------------------------------------------------ *
@@ -320,6 +138,7 @@ export const TEMPLATE_CATEGORIES = [
   'All',
   'Fine Dining',
   'Restaurant',
+  'Fast Food',
   'Cafe',
   'Coffee',
   'Bakery',

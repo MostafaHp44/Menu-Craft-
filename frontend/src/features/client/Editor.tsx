@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Icon } from '../../shared/ui/icons.tsx'
 import { MenuEditor } from './menu/MenuEditor.tsx'
+import { BrandingPanel, SectionsPanel } from './design/DesignPanels.tsx'
 import { RestaurantSite } from '../../templates/site/RestaurantSite.tsx'
 import { setByPath, type ActiveField } from '../../templates/editor/inlineEdit.tsx'
 import { InlineToolbar } from './editor/InlineToolbar.tsx'
@@ -28,7 +29,7 @@ import { AuthModal } from './billing/AuthModal.tsx'
  * زرار Publish بارز دائمًا أعلى الشاشة.
  * ------------------------------------------------------------------ */
 
-type SideTab = 'colors' | 'menu'
+type SideTab = 'colors' | 'menu' | 'content' | 'sections'
 
 export default function Editor() {
   const navigate = useNavigate()
@@ -191,6 +192,8 @@ export default function Editor() {
       <div className="flex shrink-0 items-center gap-1.5 border-b border-white/10 px-3 py-3">
         {([
           { id: 'colors' as SideTab, icon: 'palette', label: t('editor.colors') },
+          { id: 'content' as SideTab, icon: 'book', label: t('editor.content') },
+          { id: 'sections' as SideTab, icon: 'layers', label: t('editor.sections') },
           { id: 'menu' as SideTab, icon: 'utensils', label: t('editor.panels.menu') },
         ]).map((tab) => (
           <button
@@ -228,6 +231,18 @@ export default function Editor() {
       <div className="min-h-0 flex-1">
         {sideTab === 'colors' ? (
           <ColorSidebar draft={draft} updateDraft={updateDraft} template={template} />
+        ) : sideTab === 'content' ? (
+          <div className="h-full overflow-y-auto p-3 thin-scroll">
+            <div className="rounded-xl bg-paper p-3 shadow-[0_20px_50px_-35px_rgba(0,0,0,0.9)]">
+              <BrandingPanel compact />
+            </div>
+          </div>
+        ) : sideTab === 'sections' ? (
+          <div className="h-full overflow-y-auto p-3 thin-scroll">
+            <div className="rounded-xl bg-paper p-3 shadow-[0_20px_50px_-35px_rgba(0,0,0,0.9)]">
+              <SectionsPanel />
+            </div>
+          </div>
         ) : (
           <div className="h-full overflow-y-auto p-3 thin-scroll">
             <div className="rounded-xl bg-paper p-3 shadow-[0_20px_50px_-35px_rgba(0,0,0,0.9)]">

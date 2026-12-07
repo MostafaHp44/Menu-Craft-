@@ -3,7 +3,7 @@
  * All data in this application is simulated demo data.
  * ------------------------------------------------------------------ */
 
-export type FontId = 'inter' | 'poppins' | 'dm-sans' | 'playfair' | 'lora' | 'montserrat' | 'cairo'
+export type FontId = 'inter' | 'poppins' | 'dm-sans' | 'playfair' | 'lora' | 'montserrat' | 'cairo' | 'anton'
 
 export type SectionId = 'featured' | 'menu' | 'about' | 'gallery' | 'hours' | 'contact'
 
@@ -60,9 +60,9 @@ export interface LayoutConfig {
   aspect: ImageAspect
   theme: ThemeMode
   /** Structural variant for the public site. `classic` keeps the shared renderer;
-   *  `krispy` enables the donut-shop treatment (green/red branding, banner chips, price-first list);
-   *  `aurum` renders the dedicated dark/gold renderer (designs/aurum, template `aurum-lounge`). */
-  variant?: 'classic' | 'krispy' | 'aurum' | 'caffe-brew' | 'basta' | 'dabba' | 'noir-bistro' | 'fast-food-menu' | 'desserts-menu' | 'tavern'
+   *  `aurum`, `genz` and `kfc` render their dedicated renderer (designs/<name>).
+   *  Legacy values stored by older recipes fall back to `classic`. */
+  variant?: 'classic' | 'aurum' | 'genz' | 'kfc'
   /** `tabs` (default) shows one category at a time. `scroll-sticky` stacks all
    *  categories vertically under sticky tabs with scrollspy: scrolling
    *  highlights the tab of the section in view, clicking a tab scrolls to it. */
@@ -218,6 +218,7 @@ export type TemplateCategory =
   | 'Cafe'
   | 'Bakery'
   | 'Restaurant'
+  | 'Fast Food'
   | 'Coffee'
   | 'Healthy'
   | 'Dessert'

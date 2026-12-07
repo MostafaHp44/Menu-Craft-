@@ -3,6 +3,7 @@ import { apiUrl } from '../api/url.ts'
 import { Button, Img } from './ui.tsx'
 import { templateAPI } from '../lib/api.service.ts'
 import { IMAGE_LIBRARY } from '../lib/images.ts'
+import { useBackendAuth } from '../store/useBackendAuth.ts'
 import { useI18n } from '../i18n'
 
 export interface MediaItem {
@@ -66,6 +67,9 @@ export function invalidateUploadedCache() {
 
 /** Client media (the caller's own restaurant uploads) — any signed-in user. */
 export async function loadClientUploads(): Promise<MediaItem[]> {
+  // الجيست بلا جلسة — نرجع فاضي بدل طلب401 في الكونسول (المكتبة تعرض المخزون فقط)
+  const auth = useBackendAuth.getState()
+  if (!(auth.status === 'ready' && auth.user)) return []
   const res = await fetch(apiUrl('/api/uploads'), { credentials: 'include' })
   const json = await res.json().catch(() => null)
   if (!res.ok || !json?.ok) throw new Error(json?.error || `Request failed: ${res.status}`)

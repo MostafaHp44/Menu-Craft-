@@ -18,11 +18,9 @@ const COLUMNS: Array<{ title: TKey; links: FooterLink[] }> = [
     title: 'nav.templates',
     links: [
       { label: 'web.footer.allTemplates', to: '/templates' },
-      { name: 'Kreme Deals', to: '/templates/kreme-deals' },
+      { name: 'GENZ', to: '/templates/genz' },
       { name: 'Aurum Lounge', to: '/templates/aurum-lounge' },
-      { name: 'BREWNI Coffee', to: '/templates/caffe-brew' },
-      { name: 'Basta', to: '/templates/basta' },
-      { name: 'Dabba', to: '/templates/dabba' },
+      { name: 'Digital Menu Template', to: '/templates/kfc' },
     ],
   },
   {

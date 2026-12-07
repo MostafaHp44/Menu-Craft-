@@ -266,6 +266,39 @@ export function BrandingPanel({ compact = false }: { compact?: boolean }) {
         </Field>
       </PanelBlock>
 
+      <PanelBlock title={t('design.sectionHours') || 'Opening hours'} description={t('design.sectionHoursNote') || 'Weekly schedule shown on your site.'}>
+        <div className="space-y-2">
+          {(draft.hours || []).map((h, i) => (
+            <div key={`${i}-${h.day}`} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-center gap-2">
+              <Input
+                value={h.day}
+                placeholder={t('onboarding.dayPlaceholder')}
+                onChange={(e) => updateDraft((d) => { d.hours[i] = { ...d.hours[i], day: e.target.value } })}
+              />
+              <Input
+                value={h.hours}
+                placeholder={t('onboarding.hoursPlaceholder')}
+                onChange={(e) => updateDraft((d) => { d.hours[i] = { ...d.hours[i], hours: e.target.value } })}
+              />
+              <IconButton
+                icon="trash"
+                label={t('common.remove')}
+                size={14}
+                onClick={() => updateDraft((d) => { d.hours.splice(i, 1) })}
+              />
+            </div>
+          ))}
+          <Button
+            size="sm"
+            variant="outline"
+            icon="plus"
+            onClick={() => updateDraft((d) => { d.hours = [...(d.hours || []), { day: '', hours: '' }] })}
+          >
+            {t('onboarding.addHours')}
+          </Button>
+        </div>
+      </PanelBlock>
+
       <PanelBlock title={t('design.socialsGroup')} description={t('design.socialsNote')}>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label={t('design.instagram')}>

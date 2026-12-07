@@ -12,13 +12,8 @@ import type { FC } from 'react'
 import type { InlineTextStyle, Restaurant } from '../../shared/lib/types.ts'
 import type { ActiveField } from '../editor/inlineEdit.tsx'
 import { AurumSite } from '../designs/aurum/index.tsx'
-import { CaffeBrewSite } from '../designs/caffe-brew/index.tsx'
-import { BastaSite } from '../designs/basta/index.tsx'
-import { DabbaSite } from '../designs/dabba/index.tsx'
-import { NoirBistroSite } from '../designs/noir-bistro/index.tsx'
-import { FastFoodMenuSite } from '../designs/fast-food-menu/index.tsx'
-import { DessertsMenuSite } from '../designs/desserts-menu/index.tsx'
-import { TavernSite } from '../designs/tavern/index.tsx'
+import { GenzSite } from '../designs/genz/index.tsx'
+import { KfcSite } from '../designs/kfc/index.tsx'
 
 export interface SiteComponentProps {
   restaurant: Restaurant
@@ -41,13 +36,8 @@ export type SiteComponent = FC<SiteComponentProps>
  */
 export const SITE_COMPONENT_BY_VARIANT: Partial<Record<string, SiteComponent>> = {
   aurum: AurumSite,
-  'caffe-brew': CaffeBrewSite,
-  basta: BastaSite,
-  dabba: DabbaSite,
-  'noir-bistro': NoirBistroSite,
-  'fast-food-menu': FastFoodMenuSite,
-  'desserts-menu': DessertsMenuSite,
-  tavern: TavernSite,
+  genz: GenzSite,
+  kfc: KfcSite,
 }
 
 export function getSiteComponent(variant: string | undefined): SiteComponent | null {
