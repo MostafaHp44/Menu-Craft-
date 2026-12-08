@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store
+# dev-only verification scripts (screenshots / audits)
+_*
+.vscode/*
+!.vscode/extensions.json
+.idea/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Secrets — nunca se rastreen en Git. Copiar .env.example a .env y definir valores reales por entorno.
+backend/.env

@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 380px;
+  --font-sans: "Inter", "Cairo", "Vazirmatn", "Noto Naskh Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Playfair Display", "Cairo", "Vazirmatn", "Noto Naskh Arabic", Georgia, "Times New Roman", serif;
+
+  /* Warm editorial neutral ramp */
+  --color-ivory: #faf7f1;
+  --color-paper: #fffdf9;
+  --color-cream: #f3ece1;
+  --color-sand: #e9e1d4;
+  --color-stone: #d9d0c1;
+  --color-clay: #b3a794;
+  --color-umber: #7d7263;
+  --color-espresso: #4a4137;
+  --color-charcoal: #1b1714;
+  --color-ink: #0f0d0b;
+  --color-smoke: #221d19;
+
+  /* Accents */
+  --color-flame: #0e0ad8;
+  --color-flame-dark: #c84612;
+  --color-flame-light: #f58a56;
+  --color-moss: #2f7a55;
+  --color-gold: #b98a2e;
+  --color-rose: #b8574f;
+
+  /* Aliases + tokens used by the public cart/checkout/success overlays (were previously
+     undefined, so Tailwind silently dropped them — buttons rendered invisible) */
+  --color-ink-ink: #0f0d0b;
+  --color-ink-soft: #7d7263;
+  --color-offwhite: #faf7f1;
+  --color-muted: #7d7263;
+  --color-card: #ffffff;
+  --color-primary: #e8571f;
+  --color-primary-dark: #c84612;
+  --color-success: #2f7a55;
+  --color-amber: #b98a2e;
+  --color-amber-dark: #8a6420;
+  --color-rose-dark: #96453d;
+}
+
+/* ------------------------- marketing home v2 ------------------------- */
+@layer components {
+  /* ============================================================
+     MARKETING MODES — one token set, four skins.
+     `.mk` is applied to the marketing page wrapper only, so the
+     admin, dashboard and restaurant templates never see these.
+     ============================================================ */
+  .mk {
+    /* Noir — the default mode */
+    --mk-scheme: dark;
+    --mk-bg: #0a0a0b;
+    --mk-surface: #141417;
+    --mk-surface-2: #1d1d22;
+    --mk-text: #f6f2ea;
+    --mk-muted: #a29c92;
+    --mk-muted-2: #716c65;
+    --mk-border: rgba(255, 255, 255, 0.11);
+    --mk-border-strong: rgba(255, 255, 255, 0.22);
+    --mk-accent: #d9b87c;
+    --mk-accent-strong: #c3a063;
+    --mk-accent-soft: #ecd9b6;
+    --mk-accent-text: #17120a;
+    --mk-glow: rgba(217, 184, 124, 0.22);
+    --mk-shadow: rgba(0, 0, 0, 0.55);
+
+    background-color: var(--mk-bg);
+    color: var(--mk-text);
+    color-scheme: var(--mk-scheme);
+
+    /* re-point the shared palette so every existing chrome / ui
+       component (header, footer, Button, Badge, Input) follows the mode */
+    --color-ivory: var(--mk-bg);
+    --color-paper: var(--mk-surface);
+    --color-cream: var(--mk-surface-2);
+    --color-sand: var(--mk-border);
+    --color-stone: var(--mk-border);
+    --color-clay: var(--mk-muted-2);
+    --color-umber: var(--mk-muted);
+    --color-espresso: var(--mk-text);
+    --color-charcoal: var(--mk-text);
+    --color-ink: var(--mk-text);
+    --color-ink-soft: var(--mk-muted);
+    --color-ink-ink: var(--mk-text);
+    --color-smoke: var(--mk-surface-2);
+    --color-offwhite: var(--mk-bg);
+    --color-flame: var(--mk-accent);
+    --color-flame-dark: var(--mk-accent-strong);
+    --color-flame-light: var(--mk-accent-soft);
+  }
+
+  .mk[data-mk-theme='light'] {
+    --mk-scheme: light;
+    --mk-bg: #ffffff;
+    --mk-surface: #f7f5ff;
+    --mk-surface-2: #ece8fd;
+    --mk-text: #16122a;
+    --mk-muted: #66607c;
+    --mk-muted-2: #9a94ad;
+    --mk-border: rgba(22, 18, 42, 0.1);
+    --mk-border-strong: rgba(22, 18, 42, 0.22);
+    --mk-accent: #6d28d9;
+    --mk-accent-strong: #5b21b6;
+    --mk-accent-soft: #c4b5fd;
+    --mk-accent-text: #ffffff;
+    --mk-glow: rgba(109, 40, 217, 0.16);
+    --mk-shadow: rgba(22, 18, 42, 0.16);
+  }
+
+  .mk[data-mk-theme='neon'] {
+    --mk-scheme: dark;
+    --mk-bg: #12063a;
+    --mk-surface: #1d0e52;
+    --mk-surface-2: #29146e;
+    --mk-text: #f4efff;
+    --mk-muted: #b7a9ea;
+    --mk-muted-2: #8b7ac4;
+    --mk-border: rgba(168, 85, 247, 0.24);
+    --mk-border-strong: rgba(168, 85, 247, 0.45);
+    --mk-accent: #a855f7;
+    --mk-accent-strong: #8b3ee0;
+    --mk-accent-soft: #d8b4fe;
+    --mk-accent-text: #150733;
+    --mk-glow: rgba(168, 85, 247, 0.4);
+    --mk-shadow: rgba(5, 0, 25, 0.6);
+  }
+
+  .mk[data-mk-theme='cream'] {
+    --mk-scheme: light;
+    --mk-bg: #fdf7f0;
+    --mk-surface: #fffcf8;
+    --mk-surface-2: #f6e7d8;
+    --mk-text: #2b1e14;
+    --mk-muted: #8a7461;
+    --mk-muted-2: #b39e8a;
+    --mk-border: rgba(43, 30, 20, 0.12);
+    --mk-border-strong: rgba(43, 30, 20, 0.26);
+    --mk-accent: #8b5a3c;
+    --mk-accent-strong: #74482e;
+    --mk-accent-soft: #d3b49a;
+    --mk-accent-text: #fff9f4;
+    --mk-glow: rgba(139, 90, 60, 0.15);
+    --mk-shadow: rgba(43, 30, 20, 0.16);
+  }
+
+  /* accent surfaces always pair with the right foreground */
+  .mk .bg-flame { color: var(--mk-accent-text); }
+
+  .mk-card {
+    background-color: var(--mk-surface);
+    border: 1px solid var(--mk-border);
+  }
+  .mk-card-soft {
+    background-color: color-mix(in srgb, var(--mk-surface) 55%, transparent);
+    border: 1px solid var(--mk-border);
+  }
+  .mk-cta {
+    background-color: var(--mk-accent);
+    color: var(--mk-accent-text);
+    box-shadow: 0 14px 40px -18px var(--mk-accent);
+  }
+  .mk-cta:hover { background-color: var(--mk-accent-strong); }
+  .mk-glow-radial {
+    background: radial-gradient(50% 55% at 70% 40%, var(--mk-glow), transparent 70%);
+  }
+  .mk-hero-grid {
+    background-image: linear-gradient(var(--mk-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--mk-border) 1px, transparent 1px);
+    background-size: 54px 54px;
+    mask-image: radial-gradient(ellipse at 70% 45%, #000 8%, transparent 68%);
+  }
+
+  /* legacy classes still used by the archived hero variants */
+  .mc-hero-grid {
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(ellipse at 70% 45%, #000 10%, transparent 72%);
+  }
+  .mc-hero-glow {
+    background: radial-gradient(45% 55% at 72% 42%, var(--mk-glow, rgba(14,10,216,.22)), transparent 70%),
+      radial-gradient(38% 50% at 30% 70%, transparent, transparent 70%);
+  }
+  .mc-primary-cta {
+    background: var(--mk-accent, #d9b87c);
+    color: var(--mk-accent-text, #17120a);
+    box-shadow: 0 10px 34px -14px var(--mk-accent, rgba(14,10,216,.65));
+  }
+  .mc-serif-accent { font-family: var(--font-display); font-style: italic; letter-spacing: -.03em; }
+  .mc-featured-plan {
+    background: radial-gradient(120% 100% at 50% 0%, var(--mk-glow, rgba(14,10,216,.18)), transparent 60%), var(--mk-surface, #111813);
+    border-color: var(--mk-accent) !important;
+  }
+  .mc-plan-button { background: var(--mk-accent) !important; color: var(--mk-accent-text) !important; }
+
+  .mc-hero-title { text-wrap: balance; }
+  .mc-float-card { box-shadow: 0 30px 70px -30px var(--mk-shadow, rgba(0,0,0,.8)); }
+
+  /* keep the floating stage inside small screens */
+  @media (max-width: 420px) {
+    .mc-hero-stage { height: 430px; }
+    .mc-float-card { transform-origin: top left; scale: .9; }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* العربية / الكوردية: كايرو أولًا — Playfair/Inter ما عندهمش حروف عربي،
+     فبنبدّل متغيرات الفونت نفسها في RTL بدل محاولة غلبة الـ layers */
+  :root[dir="rtl"] {
+    --font-sans: "Cairo", "Vazirmatn", "Noto Naskh Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Cairo", "Vazirmatn", "Noto Naskh Arabic", Georgia, "Times New Roman", serif;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flame);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-flame);
+    color: #fff;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+@layer components {
+  .page {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  .page-wide {
+    max-width: 1440px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-umber);
+  }
+
+  .display-serif {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  .lift {
+    transition:
+      transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
+      border-color 0.3s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-4px);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thin-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-clay) 70%, transparent) transparent;
+  }
+
+  .thin-scroll::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  .thin-scroll::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--color-clay) 75%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+
+  .thin-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--color-charcoal) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--color-charcoal) 5%, transparent) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: 90px;
+}
+
+@keyframes mc-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mc-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes mc-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mc-shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+@keyframes mc-pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.anim-fade-up {
+  animation: mc-fade-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.anim-fade-in {
+  animation: mc-fade-in 0.5s ease both;
+}
+
+.anim-pop {
+  animation: mc-pop 0.32s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.anim-pulse-dot {
+  animation: mc-pulse-dot 1.8s ease-in-out infinite;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-sand) 70%, transparent) 25%,
+    color-mix(in srgb, var(--color-paper) 90%, transparent) 50%,
+    color-mix(in srgb, var(--color-sand) 70%, transparent) 75%
+  );
+  background-size: 400px 100%;
+  animation: mc-shimmer 1.4s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+}
+
+/* Range sliders: `appearance-none` (SliderField) hides the native thumb — draw our own */
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--color-flame, #0e0ad8);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 5px rgba(27, 23, 20, 0.3);
+  cursor: pointer;
+}
+
+input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--color-flame, #0e0ad8);
+  border: 3px solid #fff;
+  box-shadow: 0 1px 5px rgba(27, 23, 20, 0.3);
+  cursor: pointer;
+}
