@@ -66,6 +66,20 @@ export const FONTS: FontOption[] = [
     category: 'Sans serif',
     note: 'Condensed display, poster headlines',
   },
+  {
+    id: 'titan-one',
+    name: 'Titan One',
+    stack: '"Titan One", "Cairo", system-ui, sans-serif',
+    category: 'Sans serif',
+    note: 'Chunky rounded display, cartoon posters',
+  },
+  {
+    id: 'archivo',
+    name: 'Archivo',
+    stack: '"Archivo", "Cairo", system-ui, sans-serif',
+    category: 'Sans serif',
+    note: 'Clean grotesk, strong UI/body text',
+  },
 ]
 
 export function fontStack(id: FontId): string {

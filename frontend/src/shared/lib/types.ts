@@ -3,9 +3,9 @@
  * All data in this application is simulated demo data.
  * ------------------------------------------------------------------ */
 
-export type FontId = 'inter' | 'poppins' | 'dm-sans' | 'playfair' | 'lora' | 'montserrat' | 'cairo' | 'anton'
+export type FontId = 'inter' | 'poppins' | 'dm-sans' | 'playfair' | 'lora' | 'montserrat' | 'cairo' | 'anton' | 'titan-one' | 'archivo'
 
-export type SectionId = 'featured' | 'menu' | 'about' | 'gallery' | 'hours' | 'contact'
+export type SectionId = 'featured' | 'menu' | 'about' | 'gallery' | 'hours' | 'contact' | 'method' | 'offers' | 'locations' | 'reviews' | 'faq'
 
 export interface SectionState {
   id: SectionId
@@ -60,9 +60,9 @@ export interface LayoutConfig {
   aspect: ImageAspect
   theme: ThemeMode
   /** Structural variant for the public site. `classic` keeps the shared renderer;
-   *  `aurum`, `genz` and `kfc` render their dedicated renderer (designs/<name>).
+   *  `aurum`, `genz`, `kfc` and `freshbox` render their dedicated renderer (designs/<name>).
    *  Legacy values stored by older recipes fall back to `classic`. */
-  variant?: 'classic' | 'aurum' | 'genz' | 'kfc'
+  variant?: 'classic' | 'aurum' | 'genz' | 'kfc' | 'freshbox'
   /** `tabs` (default) shows one category at a time. `scroll-sticky` stacks all
    *  categories vertically under sticky tabs with scrollspy: scrolling
    *  highlights the tab of the section in view, clicking a tab scrolls to it. */

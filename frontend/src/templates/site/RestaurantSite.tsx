@@ -42,6 +42,11 @@ const SECTION_LABELS: Record<SectionId, TKey> = {
   gallery: 'web.site.sections.gallery',
   hours: 'web.site.sections.hours',
   contact: 'web.site.sections.contact',
+  method: 'web.site.sections.method',
+  offers: 'web.site.sections.offers',
+  locations: 'web.site.sections.locations',
+  reviews: 'web.site.sections.reviews',
+  faq: 'web.site.sections.faq',
 }
 
 const NAV_SECTIONS: SectionId[] = ['menu', 'about', 'gallery', 'hours', 'contact']

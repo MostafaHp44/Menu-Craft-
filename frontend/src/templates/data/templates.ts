@@ -4,8 +4,10 @@
   TemplateDefinition,
 } from '../../shared/lib/types.ts'
 import { aurumLoungeDefinition } from '../designs/aurum/data.ts'
+import { freshBoxDefinition } from '../designs/freshbox/data.ts'
 import { genzDefinition } from '../designs/genz/data.ts'
 import { kfcDefinition } from '../designs/kfc/data.ts'
+import { hotDefinition } from "../designs/HotpressSite/data.ts";
 
 /* ------------------------------------------------------------------ *
  * Stock template definitions
@@ -15,6 +17,8 @@ export const TEMPLATES: TemplateDefinition[] = [
   genzDefinition,
   aurumLoungeDefinition,
   kfcDefinition,
+  freshBoxDefinition,
+  hotDefinition,
 ]
 
 /* ------------------------------------------------------------------ *

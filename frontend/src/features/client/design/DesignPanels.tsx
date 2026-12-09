@@ -964,6 +964,11 @@ const SECTION_META: Record<SectionId, { labelKey: TKey; noteKey: TKey; icon: str
   gallery: { labelKey: 'design.sectionGallery', noteKey: 'design.sectionGalleryNote', icon: 'image' },
   hours: { labelKey: 'design.sectionHours', noteKey: 'design.sectionHoursNote', icon: 'clock' },
   contact: { labelKey: 'design.sectionContact', noteKey: 'design.sectionContactNote', icon: 'mapPin' },
+  method: { labelKey: 'design.sectionMethod', noteKey: 'design.sectionMethodNote', icon: 'utensils' },
+  offers: { labelKey: 'design.sectionOffers', noteKey: 'design.sectionOffersNote', icon: 'star' },
+  locations: { labelKey: 'design.sectionLocations', noteKey: 'design.sectionLocationsNote', icon: 'mapPin' },
+  reviews: { labelKey: 'design.sectionReviews', noteKey: 'design.sectionReviewsNote', icon: 'star' },
+  faq: { labelKey: 'design.sectionFaq', noteKey: 'design.sectionFaqNote', icon: 'book' },
 }
 
 export function SectionsPanel() {

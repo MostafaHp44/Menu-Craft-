@@ -14,6 +14,8 @@ import type { ActiveField } from '../editor/inlineEdit.tsx'
 import { AurumSite } from '../designs/aurum/index.tsx'
 import { GenzSite } from '../designs/genz/index.tsx'
 import { KfcSite } from '../designs/kfc/index.tsx'
+import FreshBoxSite from '../designs/freshbox/index.tsx'
+import { HotpressAppMenu } from '../designs/HotpressSite/index.tsx'
 
 export interface SiteComponentProps {
   restaurant: Restaurant
@@ -38,6 +40,9 @@ export const SITE_COMPONENT_BY_VARIANT: Partial<Record<string, SiteComponent>> =
   aurum: AurumSite,
   genz: GenzSite,
   kfc: KfcSite,
+  freshbox: FreshBoxSite,
+  hotpress: HotpressAppMenu,
+
 }
 
 export function getSiteComponent(variant: string | undefined): SiteComponent | null {
